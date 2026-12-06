@@ -1,12 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { LANGS, ORG, PROGRAMS, T, TIERS, path, type Lang } from '../../data/site';
+import { LANGS, ORG, PROGRAMS, T, TIERS, path, tr, type Lang } from '../../data/site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = T[lang];
-const desc = lang === 'en'
-  ? "Give to Every Child's Journey Foundation. Tax-deductible gifts fund therapies, scholarships and learning for children in Miami."
-  : "Dona a Every Child's Journey Foundation. Las donaciones deducibles financian terapias, becas y aprendizaje para niños en Miami.";
+const desc = tr(lang, {
+  en: "Give to Every Child's Journey Foundation. Tax-deductible gifts fund therapies, scholarships and learning for children in Miami.",
+  es: "Dona a Every Child's Journey Foundation. Las donaciones deducibles financian terapias, becas y aprendizaje para niños en Miami.",
+  pt: "Doe para a Every Child's Journey Foundation. Doações dedutíveis financiam terapias, bolsas e aprendizagem para crianças em Miami.",
+});
 ---
 <Base lang={lang} page="donate" title={t.nav.donate} description={desc}>
   <section class="hero">
@@ -43,11 +45,11 @@ const desc = lang === 'en'
         </div>
         <label for="program" class="small">{t.nav.programs}</label>
         <select id="program" name="program" style="width:100%;min-height:44px;margin-bottom:1rem;border-radius:10px;border:2px solid #d9d2c3;padding:.4rem">
-          <option value="">{lang === 'en' ? 'Where it’s needed most' : 'Donde más se necesite'}</option>
+          <option value="">{tr(lang, { en: 'Where it’s needed most', es: 'Donde más se necesite', pt: 'Onde for mais necessário' })}</option>
           {PROGRAMS.map((p) => <option value={p.slug}>{p.title[lang]}</option>)}
         </select>
         <button class="btn btn-donate" type="submit">{t.continue}</button>
-        <p class="small">🔒 {t.secure} {lang === 'en' ? 'You will confirm the amount on PayPal.' : 'Confirmarás el monto en PayPal.'}</p>
+        <p class="small">🔒 {t.secure} {tr(lang, { en: 'You will confirm the amount on PayPal.', es: 'Confirmarás el monto en PayPal.', pt: 'Você confirmará o valor no PayPal.' })}</p>
       </form>
     </div>
   </section>

@@ -4,11 +4,11 @@ import { LANGS, T, type Lang } from '../../data/site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = T[lang];
-const c = lang === 'en' ? {
+const C = { en: {
   lead: 'We use artificial intelligence to help more people find us and to spend more of every dollar on children, with clear limits.',
   uses: [
     ['Journey Guide', 'Our assistant answers questions using only the content of this website, and hands you to a person when needed.'],
-    ['Translation', 'AI helps us publish in English and Spanish. A person reviews every page.'],
+    ['Translation', 'AI helps us publish in English, Spanish and Portuguese. A person reviews every page.'],
     ['Accessibility', 'AI drafts image descriptions and plain-language summaries. A person approves them.'],
     ['Behind the scenes', 'AI helps our small team draft thank-you notes and reports, always reviewed before sending.'],
   ],
@@ -19,11 +19,11 @@ const c = lang === 'en' ? {
     'The assistant does not give medical, therapeutic or legal advice.',
     'Conversations with the assistant are not linked to your identity.',
   ],
-} : {
+}, es: {
   lead: 'Usamos inteligencia artificial para que más personas nos encuentren y para destinar más de cada dólar a los niños, con límites claros.',
   uses: [
     ['Journey Guide', 'Nuestro asistente responde solo con el contenido de este sitio y te pasa con una persona cuando hace falta.'],
-    ['Traducción', 'La IA nos ayuda a publicar en inglés y español. Una persona revisa cada página.'],
+    ['Traducción', 'La IA nos ayuda a publicar en inglés, español y portugués. Una persona revisa cada página.'],
     ['Accesibilidad', 'La IA propone descripciones de imágenes y resúmenes en lenguaje sencillo. Una persona los aprueba.'],
     ['Trabajo interno', 'La IA ayuda a nuestro pequeño equipo a redactar agradecimientos e informes, siempre revisados antes de enviarse.'],
   ],
@@ -34,7 +34,23 @@ const c = lang === 'en' ? {
     'El asistente no da consejos médicos, terapéuticos ni legales.',
     'Las conversaciones con el asistente no se vinculan a tu identidad.',
   ],
-};
+}, pt: {
+  lead: 'Usamos inteligência artificial para que mais pessoas nos encontrem e para destinar mais de cada dólar às crianças, com limites claros.',
+  uses: [
+    ['Journey Guide', 'Nosso assistente responde apenas com o conteúdo deste site e encaminha você para uma pessoa quando necessário.'],
+    ['Tradução', 'A IA nos ajuda a publicar em inglês, espanhol e português. Uma pessoa revisa cada página.'],
+    ['Acessibilidade', 'A IA sugere descrições de imagens e resumos em linguagem simples. Uma pessoa os aprova.'],
+    ['Trabalho interno', 'A IA ajuda nossa pequena equipe a redigir agradecimentos e relatórios, sempre revisados antes do envio.'],
+  ],
+  limitsTitle: 'Nossos limites',
+  limits: [
+    'Nunca inserimos dados pessoais, médicos ou educacionais de crianças em ferramentas de IA.',
+    'A IA não decide bolsas, auxílios ou serviços. As decisões são tomadas por pessoas.',
+    'O assistente não dá conselhos médicos, terapêuticos ou jurídicos.',
+    'As conversas com o assistente não são vinculadas à sua identidade.',
+  ],
+} };
+const c = C[lang];
 ---
 <Base lang={lang} page="ai" title={t.nav.ai} description={c.lead}>
   <section class="hero">

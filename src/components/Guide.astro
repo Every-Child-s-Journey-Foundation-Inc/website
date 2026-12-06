@@ -4,11 +4,11 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = T[lang];
 ---
-<button class="guide-toggle" type="button" id="guide-open" aria-haspopup="dialog">✨ {t.guideOpen}</button>
+<button class="guide-toggle" type="button" id="guide-open" aria-haspopup="dialog" aria-label={t.guideOpen}><span aria-hidden="true">✨</span><span class="guide-label"> {t.guideOpen}</span></button>
 <dialog class="guide" id="guide" aria-labelledby="guide-title" data-lang={lang}>
   <header>
     <strong id="guide-title">✨ {t.guideTitle}</strong>
-    <button type="button" id="guide-close" aria-label="Close">×</button>
+    <button type="button" id="guide-close" aria-label="Close / Cerrar / Fechar">×</button>
   </header>
   <div class="log" id="guide-log" aria-live="polite">
     <div class="msg bot">{t.guideIntro}</div>
@@ -62,9 +62,10 @@ const t = T[lang];
       pending.textContent = data.answer;
       history.push({ role: 'user', text: q }, { role: 'model', text: data.answer });
     } catch {
-      pending.textContent = lang === 'es'
-        ? 'No pude conectarme. Escríbenos a contact@everychildsjourney.org.'
-        : "I couldn't connect. Email us at contact@everychildsjourney.org.";
+      pending.textContent = ({
+        es: 'No pude conectarme. Escríbenos a contact@everychildsjourney.org.',
+        pt: 'Não consegui me conectar. Escreva para contact@everychildsjourney.org.',
+      } as Record<string, string>)[lang ?? ''] ?? "I couldn't connect. Email us at contact@everychildsjourney.org.";
     }
   });
 </script>

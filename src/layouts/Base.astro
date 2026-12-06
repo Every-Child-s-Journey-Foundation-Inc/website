@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import Guide from '../components/Guide.astro';
-import { ORG, T, path, type Lang } from '../data/site';
+import Flag from '../components/Flag.astro';
+import { LANGS, LOCALE, ORG, T, path, type Lang } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -12,10 +13,7 @@ interface Props {
 }
 const { lang, title, description, page, noindex = false } = Astro.props;
 const t = T[lang];
-const other: Lang = lang === 'en' ? 'es' : 'en';
 const canonical = new URL(path(lang, page), ORG.url).href;
-const alternateEn = new URL(path('en', page), ORG.url).href;
-const alternateEs = new URL(path('es', page), ORG.url).href;
 const fullTitle = page ? `${title} | ${ORG.name}` : `${ORG.name} | ${title}`;
 const current = Astro.url.pathname;
 const isCurrent = (p: string) => (current === path(lang, p) ? 'page' : undefined);
@@ -60,7 +58,7 @@ const speculation = {
 };
 ---
 <!doctype html>
-<html lang={lang === 'en' ? 'en-US' : 'es-US'}>
+<html lang={LOCALE[lang].html}>
   <head>
     <meta charset="utf-8" />
     <script is:inline define:vars={{ GTM_ID }}>
@@ -83,9 +81,8 @@ const speculation = {
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en-US" href={alternateEn} />
-    <link rel="alternate" hreflang="es-US" href={alternateEs} />
-    <link rel="alternate" hreflang="x-default" href={alternateEn} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={LOCALE[l].html} href={new URL(path(l, page), ORG.url).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(path('en', page), ORG.url).href} />
     <meta name="theme-color" content="#e09f11" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -94,7 +91,8 @@ const speculation = {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_US'} />
+    <meta property="og:locale" content={LOCALE[lang].og} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LOCALE[l].og} />)}
     <meta property="og:image" content={new URL('/og.png', ORG.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
@@ -114,7 +112,15 @@ const speculation = {
           <a class="hide-sm" href={path(lang, 'programs')} aria-current={isCurrent('programs')}>{t.nav.programs}</a>
           <a class="hide-sm" href={path(lang, 'impact')} aria-current={isCurrent('impact')}>{t.nav.impact}</a>
           <a class="hide-sm" href={path(lang, 'ai')} aria-current={isCurrent('ai')}>{t.nav.ai}</a>
-          <a class="lang" href={path(other, page)} hreflang={other} lang={other}>{t.otherLang}</a>
+          <ul class="langs" aria-label="Language / Idioma / Idioma">
+            {LANGS.map((l) => (
+              <li>
+                <a href={path(l, page)} hreflang={LOCALE[l].html} lang={LOCALE[l].html} aria-current={l === lang ? 'true' : undefined} title={LOCALE[l].name}>
+                  <Flag code={LOCALE[l].flag} /><span class="sr">{LOCALE[l].name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
           <a class="btn btn-donate" href={path(lang, 'donate')} data-cta="header-donate">{t.nav.donate}</a>
         </nav>
       </div>

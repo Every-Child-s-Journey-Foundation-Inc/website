@@ -1,6 +1,6 @@
 # Every Child's Journey Foundation — website
 
-New bilingual (English / Spanish) website for Every Child's Journey Foundation, a Miami 501(c)(3).
+New trilingual (English / Spanish / Brazilian Portuguese) website for Every Child's Journey Foundation, a Miami 501(c)(3).
 Built to follow [web.dev](https://web.dev/) guidance, with donations as the main goal and a zero hosting cost.
 
 ## Stack

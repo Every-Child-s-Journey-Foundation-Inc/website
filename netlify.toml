@@ -14,6 +14,12 @@
 
 [[redirects]]
   from = "/"
+  to = "/pt/"
+  status = 302
+  conditions = { Language = ["pt"] }
+
+[[redirects]]
+  from = "/"
   to = "/en/"
   status = 302
 

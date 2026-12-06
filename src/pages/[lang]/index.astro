@@ -1,14 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Illustration from '../../components/Illustration.astro';
-import { LANGS, PROGRAMS, T, path, type Lang } from '../../data/site';
+import { LANGS, PROGRAMS, T, path, tr, type Lang } from '../../data/site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = T[lang];
 const featured = PROGRAMS.filter((p) => ['therapy-grants', 'parent-workshops', 'supplemental-scholarships'].includes(p.slug));
-const desc = lang === 'en'
-  ? "Miami 501(c)(3) funding therapies, scholarships, music and learning tools for children with unique abilities and children facing hardship."
-  : 'Organización 501(c)(3) de Miami que financia terapias, becas, música y herramientas de aprendizaje para niños con habilidades únicas o en dificultades.';
+const desc = tr(lang, {
+  en: 'Miami 501(c)(3) funding therapies, scholarships, music and learning tools for children with unique abilities and children facing hardship.',
+  es: 'Organización 501(c)(3) de Miami que financia terapias, becas, música y herramientas de aprendizaje para niños con habilidades únicas o en dificultades.',
+  pt: 'Organização 501(c)(3) de Miami que financia terapias, bolsas, música e ferramentas de aprendizagem para crianças com habilidades únicas ou em dificuldade.',
+});
 ---
 <Base lang={lang} page="" title={t.tagline} description={desc}>
   <section class="hero">
@@ -47,9 +49,9 @@ const desc = lang === 'en'
   <section class="alt">
     <div class="container">
       <div class="stats">
-        <div class="stat"><b>3+</b>{lang === 'en' ? 'Families formally supported' : 'Familias apoyadas formalmente'}</div>
-        <div class="stat"><b>~20</b>{lang === 'en' ? 'Children in our therapy program starting Jan 2027' : 'Niños en el programa de terapias desde enero 2027'}</div>
-        <div class="stat"><b>6</b>{lang === 'en' ? 'Therapy disciplines' : 'Disciplinas de terapia'}</div>
+        <div class="stat"><b>3+</b>{tr(lang, { en: 'Families formally supported', es: 'Familias apoyadas formalmente', pt: 'Famílias apoiadas formalmente' })}</div>
+        <div class="stat"><b>~20</b>{tr(lang, { en: 'Children in our therapy program starting Jan 2027', es: 'Niños en el programa de terapias desde enero 2027', pt: 'Crianças no programa de terapias a partir de jan. 2027' })}</div>
+        <div class="stat"><b>6</b>{tr(lang, { en: 'Therapy disciplines', es: 'Disciplinas de terapia', pt: 'Especialidades de terapia' })}</div>
       </div>
     </div>
   </section>

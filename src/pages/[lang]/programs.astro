@@ -1,13 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Illustration from '../../components/Illustration.astro';
-import { LANGS, PROGRAMS, T, path, type Lang } from '../../data/site';
+import { LANGS, PROGRAMS, T, path, tr, type Lang } from '../../data/site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = T[lang];
-const desc = lang === 'en'
-  ? 'Our programs: a therapy program (psychology, OT, speech, physical, ABA, social-emotional), scholarships, music therapy, learning technology, enrichment, school support and parent workshops.'
-  : 'Nuestros programas: terapias (psicología, ocupacional, lenguaje, física, ABA, socioemocional), becas, musicoterapia, tecnología, enriquecimiento, apoyo a escuelas y talleres para padres.';
+const desc = tr(lang, {
+  en: 'Our programs: a therapy program (psychology, OT, speech, physical, ABA, social-emotional), scholarships, music therapy, learning technology, enrichment, school support and parent workshops.',
+  es: 'Nuestros programas: terapias (psicología, ocupacional, lenguaje, física, ABA, socioemocional), becas, musicoterapia, tecnología, enriquecimiento, apoyo a escuelas y talleres para padres.',
+  pt: 'Nossos programas: terapias (psicologia, ocupacional, fonoaudiologia, fisioterapia, ABA, socioemocional), bolsas, musicoterapia, tecnologia, enriquecimento, apoio a escolas e oficinas para pais.',
+});
 ---
 <Base lang={lang} page="programs" title={t.nav.programs} description={desc}>
   <section class="hero">

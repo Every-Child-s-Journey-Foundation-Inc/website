@@ -5,6 +5,7 @@
 ## Key pages
 - [Home (English)](https://www.everychildsjourney.org/en/)
 - [Inicio (Español)](https://www.everychildsjourney.org/es/)
+- [Início (Português)](https://www.everychildsjourney.org/pt/)
 - [Programs](https://www.everychildsjourney.org/en/programs/)
 - [Donate](https://www.everychildsjourney.org/en/donate/)
 - [Impact](https://www.everychildsjourney.org/en/impact/)

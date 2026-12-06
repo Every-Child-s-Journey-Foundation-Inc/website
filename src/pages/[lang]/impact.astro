@@ -1,16 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { LANGS, T, path, type Lang } from '../../data/site';
+import { LANGS, T, path, tr, type Lang } from '../../data/site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = T[lang];
 // Figures confirmed by the foundation, Dec 2026. Update as they grow.
-const stats: [string, string][] = lang === 'en'
-  ? [['3+', 'Families formally supported'], ['~20', 'Children in our therapy program starting Jan 2027'], ['6', 'Therapy disciplines: psychology, OT, speech, physical, ABA, social-emotional'], ['2025', 'Year founded in Miami']]
-  : [['3+', 'Familias apoyadas formalmente'], ['~20', 'Niños en el programa de terapias desde enero 2027'], ['6', 'Disciplinas: psicología, ocupacional, lenguaje, física, ABA, socioemocional'], ['2025', 'Año de fundación en Miami']];
-const promise = lang === 'en'
-  ? ['CPA-reviewed financials', 'Quarterly board reviews', 'Annual impact summary']
-  : ['Finanzas revisadas por un contador público', 'Revisión trimestral de la junta', 'Resumen anual de impacto'];
+const stats: [string, string][] = ({
+  en: [['3+', 'Families formally supported'], ['~20', 'Children in our therapy program starting Jan 2027'], ['6', 'Therapy disciplines: psychology, OT, speech, physical, ABA, social-emotional'], ['2025', 'Year founded in Miami']],
+  es: [['3+', 'Familias apoyadas formalmente'], ['~20', 'Niños en el programa de terapias desde enero 2027'], ['6', 'Disciplinas: psicología, ocupacional, lenguaje, física, ABA, socioemocional'], ['2025', 'Año de fundación en Miami']],
+  pt: [['3+', 'Famílias apoiadas formalmente'], ['~20', 'Crianças no programa de terapias a partir de janeiro de 2027'], ['6', 'Especialidades: psicologia, ocupacional, fonoaudiologia, fisioterapia, ABA, socioemocional'], ['2025', 'Ano de fundação em Miami']],
+} as Record<Lang, [string, string][]>)[lang];
+const promise = ({
+  en: ['CPA-reviewed financials', 'Quarterly board reviews', 'Annual impact summary'],
+  es: ['Finanzas revisadas por un contador público', 'Revisión trimestral de la junta', 'Resumen anual de impacto'],
+  pt: ['Finanças revisadas por um contador público', 'Revisão trimestral do conselho', 'Resumo anual de impacto'],
+} as Record<Lang, string[]>)[lang];
 ---
 <Base lang={lang} page="impact" title={t.impactTitle} description={t.impactSoon}>
   <section class="hero">
@@ -24,7 +28,7 @@ const promise = lang === 'en'
       <div class="stats">
         {stats.map(([n, s]) => <div class="stat"><b>{n}</b>{s}</div>)}
       </div>
-      <h2 style="margin-top:3rem">{lang === 'en' ? 'Our accountability promise' : 'Nuestro compromiso de transparencia'}</h2>
+      <h2 style="margin-top:3rem">{tr(lang, { en: 'Our accountability promise', es: 'Nuestro compromiso de transparencia', pt: 'Nosso compromisso de transparência' })}</h2>
       <ul>{promise.map((p) => <li>{p}</li>)}</ul>
       <a class="btn btn-donate" href={path(lang, 'donate')} data-cta="impact-donate">{t.heroCta}</a>
     </div>
