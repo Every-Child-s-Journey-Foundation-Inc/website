@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, T, path, type Lang } from '../../data/site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = T[lang];
+// TODO: replace placeholders with real, verified figures.
+const stats = lang === 'en'
+  ? ['Children supported', 'Scholarship dollars awarded', 'Therapy sessions funded', 'Families in workshops']
+  : ['Niños apoyados', 'Dólares en becas', 'Sesiones de terapia financiadas', 'Familias en talleres'];
+const promise = lang === 'en'
+  ? ['CPA-reviewed financials', 'Quarterly board reviews', 'Annual impact summary']
+  : ['Finanzas revisadas por un contador público', 'Revisión trimestral de la junta', 'Resumen anual de impacto'];
+---
+<Base lang={lang} page="impact" title={t.impactTitle} description={t.impactSoon}>
+  <section class="hero">
+    <div class="container">
+      <h1>{t.impactTitle}</h1>
+      <p class="lead">{t.impactSoon}</p>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="stats">
+        {stats.map((s) => <div class="stat"><b>—</b>{s}</div>)}
+      </div>
+      <h2 style="margin-top:3rem">{lang === 'en' ? 'Our accountability promise' : 'Nuestro compromiso de transparencia'}</h2>
+      <ul>{promise.map((p) => <li>{p}</li>)}</ul>
+      <a class="btn btn-donate" href={path(lang, 'donate')} data-cta="impact-donate">{t.heroCta}</a>
+    </div>
+  </section>
+</Base>

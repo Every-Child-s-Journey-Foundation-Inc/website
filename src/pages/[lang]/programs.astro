@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, PROGRAMS, T, path, type Lang } from '../../data/site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = T[lang];
+const desc = lang === 'en'
+  ? 'Eight programs: scholarships, therapy grants, music therapy, learning technology, enrichment, school support, parent workshops and a future group home.'
+  : 'Ocho programas: becas, ayudas para terapias, musicoterapia, tecnología, enriquecimiento, apoyo a escuelas, talleres para padres y un futuro hogar familiar.';
+---
+<Base lang={lang} page="programs" title={t.nav.programs} description={desc}>
+  <section class="hero">
+    <div class="container">
+      <h1>{t.nav.programs}</h1>
+      <p class="lead">{t.programsTitle}</p>
+    </div>
+  </section>
+  <section>
+    <div class="container grid">
+      {PROGRAMS.map((p) => (
+        <article class="card" id={p.slug}>
+          <span class="icon" aria-hidden="true">{p.icon}</span>
+          <h2 style="font-size:1.25rem">{p.title[lang]}</h2>
+          <p>{p.summary[lang]}</p>
+          <a class="card-link" href={path(lang, 'donate') + `?program=${p.slug}`}>{t.nav.donate} →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

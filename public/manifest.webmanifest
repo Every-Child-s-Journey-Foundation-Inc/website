@@ -1,0 +1,9 @@
+{
+  "name": "Every Child's Journey Foundation",
+  "short_name": "ECJF",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#0b6e6e",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

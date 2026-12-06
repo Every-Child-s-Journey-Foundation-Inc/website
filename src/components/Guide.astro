@@ -1,0 +1,70 @@
+---
+import { T, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+---
+<button class="guide-toggle" type="button" id="guide-open" aria-haspopup="dialog">✨ {t.guideOpen}</button>
+<dialog class="guide" id="guide" aria-labelledby="guide-title" data-lang={lang}>
+  <header>
+    <strong id="guide-title">✨ {t.guideTitle}</strong>
+    <button type="button" id="guide-close" aria-label="Close">×</button>
+  </header>
+  <div class="log" id="guide-log" aria-live="polite">
+    <div class="msg bot">{t.guideIntro}</div>
+  </div>
+  <form id="guide-form">
+    <label class="visually-hidden" for="guide-input" style="position:absolute;left:-999px">{t.guidePlaceholder}</label>
+    <input id="guide-input" name="q" autocomplete="off" maxlength="500" placeholder={t.guidePlaceholder} required />
+    <button class="btn btn-donate" type="submit">{t.guideSend}</button>
+  </form>
+  <p class="note small">{t.guideNote}</p>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('guide') as HTMLDialogElement;
+  const log = document.getElementById('guide-log')!;
+  const form = document.getElementById('guide-form') as HTMLFormElement;
+  const input = document.getElementById('guide-input') as HTMLInputElement;
+  const lang = dlg.dataset.lang;
+  const history: { role: 'user' | 'model'; text: string }[] = [];
+
+  document.getElementById('guide-open')!.addEventListener('click', () => {
+    dlg.showModal();
+    input.focus();
+    (window as any).gtag?.('event', 'ai_guide_open');
+  });
+  document.getElementById('guide-close')!.addEventListener('click', () => dlg.close());
+
+  const add = (text: string, who: 'bot' | 'me') => {
+    const d = document.createElement('div');
+    d.className = `msg ${who}`;
+    d.textContent = text;
+    log.append(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q) return;
+    add(q, 'me');
+    input.value = '';
+    const pending = add('…', 'bot');
+    try {
+      const res = await fetch('/api/guide', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ q, lang, history: history.slice(-6) }),
+      });
+      const data = await res.json();
+      pending.textContent = data.answer;
+      history.push({ role: 'user', text: q }, { role: 'model', text: data.answer });
+    } catch {
+      pending.textContent = lang === 'es'
+        ? 'No pude conectarme. Escríbenos a contact@everychildsjourney.org.'
+        : "I couldn't connect. Email us at contact@everychildsjourney.org.";
+    }
+  });
+</script>

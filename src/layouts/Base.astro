@@ -1,0 +1,195 @@
+---
+import '../styles/global.css';
+import Guide from '../components/Guide.astro';
+import { ORG, T, path, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  page: string; // path within the language, e.g. '' or 'donate'
+  noindex?: boolean;
+}
+const { lang, title, description, page, noindex = false } = Astro.props;
+const t = T[lang];
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const canonical = new URL(path(lang, page), ORG.url).href;
+const alternateEn = new URL(path('en', page), ORG.url).href;
+const alternateEs = new URL(path('es', page), ORG.url).href;
+const fullTitle = page ? `${title} | ${ORG.name}` : `${ORG.name} | ${title}`;
+const current = Astro.url.pathname;
+const isCurrent = (p: string) => (current === path(lang, p) ? 'page' : undefined);
+
+// GA4 measurement ID. TODO: set PUBLIC_GA_ID in Netlify environment variables.
+const GA_ID = import.meta.env.PUBLIC_GA_ID ?? '';
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': `${ORG.url}/#org`,
+  name: ORG.name,
+  legalName: ORG.legalName,
+  url: ORG.url,
+  email: ORG.email,
+  telephone: ORG.phone,
+  taxID: ORG.ein,
+  nonprofitStatus: 'Nonprofit501c3',
+  slogan: T.en.tagline,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: ORG.address.street,
+    addressLocality: ORG.address.city,
+    addressRegion: ORG.address.region,
+    postalCode: ORG.address.zip,
+    addressCountry: ORG.address.country,
+  },
+  areaServed: 'Miami-Dade County, Florida',
+  sameAs: Object.values(ORG.social),
+  potentialAction: {
+    '@type': 'DonateAction',
+    target: new URL(path('en', 'donate'), ORG.url).href,
+    recipient: { '@id': `${ORG.url}/#org` },
+  },
+};
+
+const speculation = {
+  prerender: [{ where: { href_matches: '/*/donate/' }, eagerness: 'moderate' }],
+  prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }],
+};
+---
+<!doctype html>
+<html lang={lang === 'en' ? 'en-US' : 'es-US'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en-US" href={alternateEn} />
+    <link rel="alternate" hreflang="es-US" href={alternateEs} />
+    <link rel="alternate" hreflang="x-default" href={alternateEn} />
+    <meta name="theme-color" content="#0b6e6e" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={ORG.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_US'} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <script type="speculationrules" set:html={JSON.stringify(speculation)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="brand" href={path(lang)}>
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#0b6e6e"/><path d="M8 24c4-8 8-12 10-12s5 4 10 12" stroke="#fbd46d" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="11" r="3" fill="#fff"/></svg>
+          <span>Every Child's Journey<small>Foundation</small></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a class="hide-sm" href={path(lang, 'programs')} aria-current={isCurrent('programs')}>{t.nav.programs}</a>
+          <a class="hide-sm" href={path(lang, 'impact')} aria-current={isCurrent('impact')}>{t.nav.impact}</a>
+          <a class="hide-sm" href={path(lang, 'ai')} aria-current={isCurrent('ai')}>{t.nav.ai}</a>
+          <a class="lang" href={path(other, page)} hreflang={other} lang={other}>{t.otherLang}</a>
+          <a class="btn btn-donate" href={path(lang, 'donate')} data-cta="header-donate">{t.nav.donate}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="cols">
+          <div>
+            <strong>{ORG.name}</strong>
+            <p>{t.footerAbout}</p>
+            <p>501(c)(3) · EIN {ORG.ein}</p>
+          </div>
+          <div>
+            <strong>{t.contact}</strong>
+            <ul>
+              <li><a href={`mailto:${ORG.email}`}>{ORG.email}</a></li>
+              <li><a href={`tel:${ORG.phone}`}>{ORG.phoneDisplay}</a></li>
+              <li>{ORG.address.street}, {ORG.address.city}, {ORG.address.region} {ORG.address.zip}</li>
+            </ul>
+          </div>
+          <div>
+            <strong>{t.nav.home}</strong>
+            <ul>
+              <li><a href={path(lang, 'programs')}>{t.nav.programs}</a></li>
+              <li><a href={path(lang, 'impact')}>{t.nav.impact}</a></li>
+              <li><a href={path(lang, 'ai')}>{t.nav.ai}</a></li>
+              <li><a href={path(lang, 'donate')}>{t.nav.donate}</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong>Social</strong>
+            <ul>
+              <li><a href={ORG.social.instagram} rel="noopener">Instagram</a></li>
+              <li><a href={ORG.social.facebook} rel="noopener">Facebook</a></li>
+              <li><a href={ORG.social.linkedin} rel="noopener">LinkedIn</a></li>
+              <li><a href={ORG.social.youtube} rel="noopener">YouTube</a></li>
+              <li><a href={ORG.social.candid} rel="noopener">Candid</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="legal">{t.legal}</p>
+        <p class="legal">© {new Date().getFullYear()} {ORG.legalName}</p>
+      </div>
+    </footer>
+
+    <div class="mobile-donate">
+      <a class="btn btn-donate" href={path(lang, 'donate')} data-cta="mobile-donate">{t.nav.donate}</a>
+    </div>
+
+    <Guide lang={lang} />
+
+    <script is:inline define:vars={{ GA_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      // Consent Mode v2 defaults: analytics only, no ad personalization.
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+      if (GA_ID) {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.append(s);
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+      }
+    </script>
+    <script>
+      import { onCLS, onINP, onLCP } from 'web-vitals';
+      // Real-user Core Web Vitals sent to GA4 (web.dev recommended pattern).
+      const send = ({ name, delta, value, id, rating }: { name: string; delta: number; value: number; id: string; rating: string }) =>
+        (window as any).gtag?.('event', name, {
+          value: delta,
+          metric_id: id,
+          metric_value: value,
+          metric_rating: rating,
+          non_interaction: true,
+        });
+      onCLS(send);
+      onINP(send);
+      onLCP(send);
+
+      // Track donate-button clicks as an engagement event.
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest('[data-cta]');
+        if (el) (window as any).gtag?.('event', 'donate_cta_click', { cta: el.getAttribute('data-cta') });
+      });
+
+      if ('serviceWorker' in navigator) {
+        addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+      }
+    </script>
+  </body>
+</html>

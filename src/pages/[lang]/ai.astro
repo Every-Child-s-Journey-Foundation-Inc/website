@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, T, type Lang } from '../../data/site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = T[lang];
+const c = lang === 'en' ? {
+  lead: 'We use artificial intelligence to help more people find us and to spend more of every dollar on children, with clear limits.',
+  uses: [
+    ['Journey Guide', 'Our assistant answers questions using only the content of this website, and hands you to a person when needed.'],
+    ['Translation', 'AI helps us publish in English and Spanish. A person reviews every page.'],
+    ['Accessibility', 'AI drafts image descriptions and plain-language summaries. A person approves them.'],
+    ['Behind the scenes', 'AI helps our small team draft thank-you notes and reports, always reviewed before sending.'],
+  ],
+  limitsTitle: 'Our limits',
+  limits: [
+    'We never put children’s personal, medical or educational information into AI tools.',
+    'AI does not make decisions about scholarships, grants or services. People do.',
+    'The assistant does not give medical, therapeutic or legal advice.',
+    'Conversations with the assistant are not linked to your identity.',
+  ],
+} : {
+  lead: 'Usamos inteligencia artificial para que más personas nos encuentren y para destinar más de cada dólar a los niños, con límites claros.',
+  uses: [
+    ['Journey Guide', 'Nuestro asistente responde solo con el contenido de este sitio y te pasa con una persona cuando hace falta.'],
+    ['Traducción', 'La IA nos ayuda a publicar en inglés y español. Una persona revisa cada página.'],
+    ['Accesibilidad', 'La IA propone descripciones de imágenes y resúmenes en lenguaje sencillo. Una persona los aprueba.'],
+    ['Trabajo interno', 'La IA ayuda a nuestro pequeño equipo a redactar agradecimientos e informes, siempre revisados antes de enviarse.'],
+  ],
+  limitsTitle: 'Nuestros límites',
+  limits: [
+    'Nunca ingresamos datos personales, médicos ni educativos de niños en herramientas de IA.',
+    'La IA no decide becas, ayudas ni servicios. Las decisiones las toman personas.',
+    'El asistente no da consejos médicos, terapéuticos ni legales.',
+    'Las conversaciones con el asistente no se vinculan a tu identidad.',
+  ],
+};
+---
+<Base lang={lang} page="ai" title={t.nav.ai} description={c.lead}>
+  <section class="hero">
+    <div class="container">
+      <h1>{t.nav.ai}</h1>
+      <p class="lead">{c.lead}</p>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="grid">
+        {c.uses.map(([h, p]) => <article class="card"><h2 style="font-size:1.2rem">{h}</h2><p>{p}</p></article>)}
+      </div>
+      <h2 style="margin-top:3rem">{c.limitsTitle}</h2>
+      <ul>{c.limits.map((l) => <li>{l}</li>)}</ul>
+    </div>
+  </section>
+</Base>

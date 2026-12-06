@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, PROGRAMS, T, path, type Lang } from '../../data/site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = T[lang];
+const featured = PROGRAMS.filter((p) => ['therapy-grants', 'supplemental-scholarships', 'music-therapy'].includes(p.slug));
+const desc = lang === 'en'
+  ? "Miami 501(c)(3) funding therapies, scholarships, music and learning tools for children with unique abilities and children facing hardship."
+  : 'Organización 501(c)(3) de Miami que financia terapias, becas, música y herramientas de aprendizaje para niños con habilidades únicas o en dificultades.';
+---
+<Base lang={lang} page="" title={t.tagline} description={desc}>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">{t.tagline}</p>
+      <h1>{t.heroTitle}</h1>
+      <p class="lead">{t.heroBody}</p>
+      <div class="ctas">
+        <a class="btn btn-donate" href={path(lang, 'donate')} data-cta="hero-donate">{t.heroCta}</a>
+        <a class="btn btn-ghost" href={path(lang, 'programs')}>{t.heroCta2}</a>
+      </div>
+      <p class="trust">{t.trust}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>{t.programsTitle}</h2>
+      <div class="grid">
+        {featured.map((p) => (
+          <article class="card">
+            <span class="icon" aria-hidden="true">{p.icon}</span>
+            <h3>{p.title[lang]}</h3>
+            <p>{p.summary[lang]}</p>
+            <a class="card-link" href={path(lang, 'donate') + `?program=${p.slug}`}>{t.nav.donate} →</a>
+          </article>
+        ))}
+      </div>
+      <p><a href={path(lang, 'programs')}>{t.programsAll} →</a></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container split">
+      <div>
+        <h2>{t.monthlyTitle}</h2>
+        <p>{t.monthlyBody}</p>
+        <a class="btn btn-donate" href={path(lang, 'donate') + '?freq=monthly'} data-cta="monthly">{t.monthly} →</a>
+      </div>
+      <div class="newsletter">
+        <h2>{t.newsletterTitle}</h2>
+        <p>{t.newsletterBody}</p>
+        <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="company" action={path(lang, 'thank-you') + '?type=newsletter'}>
+          <input type="hidden" name="form-name" value="newsletter" />
+          <input type="hidden" name="lang" value={lang} />
+          <p hidden><label>Company <input name="company" /></label></p>
+          <label for="nl-email" style="position:absolute;left:-999px">{t.emailLabel}</label>
+          <input id="nl-email" type="email" name="email" autocomplete="email" placeholder={t.emailLabel} required />
+          <button class="btn btn-ghost" type="submit">{t.newsletterCta}</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>

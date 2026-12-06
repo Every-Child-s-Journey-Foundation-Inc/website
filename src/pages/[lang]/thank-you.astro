@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, ORG, T, path, type Lang } from '../../data/site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = T[lang];
+const shareUrl = encodeURIComponent(new URL(path(lang), ORG.url).href);
+---
+<Base lang={lang} page="thank-you" title={t.thanksTitle} description={t.thanksBody} noindex>
+  <section class="hero">
+    <div class="container">
+      <h1>{t.thanksTitle}</h1>
+      <p class="lead">{t.thanksBody}</p>
+      <p>{t.share}:
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`} rel="noopener">Facebook</a> ·
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} rel="noopener">LinkedIn</a> ·
+        <a href={`https://wa.me/?text=${shareUrl}`} rel="noopener">WhatsApp</a>
+      </p>
+    </div>
+  </section>
+</Base>
+<script>
+  // Conversion event for GA4 / Google Ad Grants (import as a key event in Google Ads).
+  const type = new URLSearchParams(location.search).get('type') || 'donation';
+  (window as any).gtag?.('event', type === 'newsletter' ? 'sign_up' : 'purchase', { method: type });
+</script>

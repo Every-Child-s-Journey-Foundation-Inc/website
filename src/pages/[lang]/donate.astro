@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, ORG, PROGRAMS, T, TIERS, path, type Lang } from '../../data/site';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = T[lang];
+const desc = lang === 'en'
+  ? "Give to Every Child's Journey Foundation. Tax-deductible gifts fund therapies, scholarships and learning for children in Miami."
+  : "Dona a Every Child's Journey Foundation. Las donaciones deducibles financian terapias, becas y aprendizaje para niños en Miami.";
+---
+<Base lang={lang} page="donate" title={t.nav.donate} description={desc}>
+  <section class="hero">
+    <div class="container split">
+      <div>
+        <h1>{t.donateTitle}</h1>
+        <p class="lead">{t.donateIntro}</p>
+        <p class="trust">{t.trust}</p>
+        <h2 style="font-size:1.25rem;margin-top:2rem">{t.otherWays}</h2>
+        <ul>{t.otherWaysList.map((w) => <li>{w}</li>)}</ul>
+        <p><a href={ORG.social.candid} rel="noopener">Candid</a> · <a href={ORG.social.giveMiamiDay} rel="noopener">Give Miami Day</a></p>
+      </div>
+
+      <!-- TODO: replace this form's action with the on-site Zeffy embed once the account exists. -->
+      <form class="donate-box" id="donate-form" action={ORG.paypal} method="get" target="_blank">
+        <input type="hidden" name="hosted_button_id" value="DBPPBZDFY5KU8" />
+        <div class="freq" role="radiogroup" aria-label={`${t.once} / ${t.monthly}`}>
+          <label><input type="radio" name="freq" value="once" checked /> {t.once}</label>
+          <label><input type="radio" name="freq" value="monthly" /> {t.monthly}</label>
+        </div>
+        <fieldset class="tiers">
+          <legend>{t.donateTitle}</legend>
+          {TIERS.map((tier, i) => (
+            <label class="tier">
+              <input type="radio" name="amount" value={tier.amount} checked={i === 1} />
+              <strong>${tier.amount}</strong>
+              <span>{tier[lang]}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div class="other-amt">
+          <label for="other">{t.other}</label>
+          <span aria-hidden="true">$</span>
+          <input id="other" name="other" type="number" min="5" step="1" inputmode="numeric" />
+        </div>
+        <label for="program" class="small">{t.nav.programs}</label>
+        <select id="program" name="program" style="width:100%;min-height:44px;margin-bottom:1rem;border-radius:10px;border:2px solid #d9d2c3;padding:.4rem">
+          <option value="">{lang === 'en' ? 'Where it’s needed most' : 'Donde más se necesite'}</option>
+          {PROGRAMS.map((p) => <option value={p.slug}>{p.title[lang]}</option>)}
+        </select>
+        <button class="btn btn-donate" type="submit">{t.continue}</button>
+        <p class="small">🔒 {t.secure}</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('donate-form') as HTMLFormElement;
+  const params = new URLSearchParams(location.search);
+  if (params.get('freq') === 'monthly') (form.querySelector('input[value="monthly"]') as HTMLInputElement).checked = true;
+  const prog = params.get('program');
+  if (prog) (form.querySelector('#program') as HTMLSelectElement).value = prog;
+
+  form.addEventListener('submit', () => {
+    const fd = new FormData(form);
+    const value = Number(fd.get('other')) || Number(fd.get('amount'));
+    (window as any).gtag?.('event', 'begin_checkout', {
+      currency: 'USD',
+      value,
+      items: [{ item_name: fd.get('program') || 'general', item_category: fd.get('freq') }],
+    });
+  });
+</script>
