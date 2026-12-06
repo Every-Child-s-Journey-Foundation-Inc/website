@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Illustration from '../../components/Illustration.astro';
 import { LANGS, PROGRAMS, T, path, type Lang } from '../../data/site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
@@ -19,7 +20,7 @@ const desc = lang === 'en'
     <div class="container grid">
       {PROGRAMS.map((p) => (
         <article class="card" id={p.slug}>
-          <span class="icon" aria-hidden="true">{p.icon}</span>
+          <Illustration name={p.slug} />
           <h2 style="font-size:1.25rem">{p.title[lang]}</h2>
           <p>{p.summary[lang]}</p>
           <a class="card-link" href={path(lang, 'donate') + `?program=${p.slug}`}>{t.nav.donate} →</a>

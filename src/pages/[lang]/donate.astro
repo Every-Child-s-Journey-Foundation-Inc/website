@@ -20,9 +20,8 @@ const desc = lang === 'en'
         <p><a href={ORG.social.candid} rel="noopener">Candid</a> · <a href={ORG.social.giveMiamiDay} rel="noopener">Give Miami Day</a></p>
       </div>
 
-      <!-- TODO: replace this form's action with the on-site Zeffy embed once the account exists. -->
-      <form class="donate-box" id="donate-form" action={ORG.paypal} method="get" target="_blank">
-        <input type="hidden" name="hosted_button_id" value="DBPPBZDFY5KU8" />
+      <!-- TODO: replace with the on-site Zeffy embed once the account exists. -->
+      <form class="donate-box" id="donate-form" data-paypal={ORG.paypal}>
         <div class="freq" role="radiogroup" aria-label={`${t.once} / ${t.monthly}`}>
           <label><input type="radio" name="freq" value="once" checked /> {t.once}</label>
           <label><input type="radio" name="freq" value="monthly" /> {t.monthly}</label>
@@ -48,7 +47,7 @@ const desc = lang === 'en'
           {PROGRAMS.map((p) => <option value={p.slug}>{p.title[lang]}</option>)}
         </select>
         <button class="btn btn-donate" type="submit">{t.continue}</button>
-        <p class="small">🔒 {t.secure}</p>
+        <p class="small">🔒 {t.secure} {lang === 'en' ? 'You will confirm the amount on PayPal.' : 'Confirmarás el monto en PayPal.'}</p>
       </form>
     </div>
   </section>
@@ -61,7 +60,8 @@ const desc = lang === 'en'
   const prog = params.get('program');
   if (prog) (form.querySelector('#program') as HTMLSelectElement).value = prog;
 
-  form.addEventListener('submit', () => {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
     const fd = new FormData(form);
     const value = Number(fd.get('other')) || Number(fd.get('amount'));
     (window as any).track?.('begin_checkout', {
@@ -69,5 +69,9 @@ const desc = lang === 'en'
       value,
       items: [{ item_name: fd.get('program') || 'general', item_category: fd.get('freq') }],
     });
+    // Remember the choice so the thank-you page can report it.
+    sessionStorage.setItem('ecjf_gift', JSON.stringify({ value, freq: fd.get('freq'), program: fd.get('program') }));
+    // PayPal hosted buttons accept only the button id; extra parameters make PayPal show an error.
+    location.href = form.dataset.paypal!;
   });
 </script>

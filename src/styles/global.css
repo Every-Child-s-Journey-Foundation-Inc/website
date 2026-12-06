@@ -1,14 +1,15 @@
-/* Brand colors are placeholders until the foundation shares its brand guide. */
+/* Brand colors taken from the ECJF logo: gold #E09F11 and charcoal gray #58595B. */
 :root {
-  --ink: #1d2433;
-  --muted: #4b5568;
+  --ink: #2b2c2e;
+  --muted: #58595b;      /* logo gray, 6.9:1 on --bg */
   --bg: #fffdf8;
   --surface: #ffffff;
-  --brand: #0b6e6e;      /* teal: trust */
-  --brand-ink: #ffffff;
-  --accent: #e8622c;     /* warm orange: action (contrast 3.6:1 on white, used only for large text/buttons with dark ink check) */
-  --accent-strong: #b9431a; /* 5.4:1 on white, used for text */
-  --sun: #fbd46d;
+  --gold: #e09f11;       /* logo gold: buttons and accents, always with dark text (6.1:1) */
+  --gold-dark: #8a5c00;  /* gold for text and links on light backgrounds (5.7:1) */
+  --gold-soft: #fff4d6;
+  --brand: var(--gold-dark);
+  --brand-ink: #2b2c2e;
+  --accent-strong: var(--gold-dark);
   --radius: 14px;
   --shadow: 0 6px 24px rgb(29 36 51 / 0.08);
   --max: 1120px;
@@ -43,8 +44,10 @@ p { text-wrap: pretty; }
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgb(255 253 248 / .92); backdrop-filter: blur(8px); border-bottom: 1px solid #ece6d8; }
 .site-header .bar { display: flex; align-items: center; gap: 1rem; min-height: 64px; }
+.brand img { width: 26px; height: 43px; }
 .brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; color: var(--ink); text-decoration: none; line-height: 1.1; }
-.brand small { display: block; font-weight: 500; color: var(--muted); font-size: .75rem; }
+.brand small { display: block; font-weight: 600; color: var(--gold-dark); font-size: .72rem; letter-spacing: .25em; text-transform: uppercase; }
+.brand span { color: var(--muted); letter-spacing: .02em; }
 .nav { display: flex; gap: 1.25rem; margin-left: auto; align-items: center; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .nav a[aria-current='page'] { color: var(--brand); text-decoration: underline; }
@@ -53,13 +56,13 @@ p { text-wrap: pretty; }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-size: 1rem; }
-.btn-donate { background: var(--accent-strong); color: #fff; }
-.btn-donate:hover { background: #9a3513; }
-.btn-ghost { border-color: var(--brand); color: var(--brand); background: transparent; }
-.btn-ghost:hover { background: #e6f3f3; }
+.btn-donate { background: var(--gold); color: var(--ink); }
+.btn-donate:hover { background: #c98c08; }
+.btn-ghost { border-color: var(--muted); color: var(--ink); background: transparent; }
+.btn-ghost:hover { background: #f1f1f2; }
 
 /* Hero */
-.hero { padding: clamp(2.5rem, 7vw, 5rem) 0; background: radial-gradient(1200px 400px at 85% 0%, #fff1cf 0%, transparent 60%), radial-gradient(900px 500px at 0% 100%, #dff1ef 0%, transparent 60%); }
+.hero { padding: clamp(2.5rem, 7vw, 5rem) 0; background: radial-gradient(1200px 400px at 85% 0%, #fff1cf 0%, transparent 60%), radial-gradient(900px 500px at 0% 100%, #f1f1f2 0%, transparent 60%); }
 .hero .eyebrow { color: var(--brand); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
 .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 60ch; }
 .hero .ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 1rem; }
@@ -79,10 +82,10 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 
 /* Donation form */
 .donate-box { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(1.25rem, 4vw, 2rem); }
-.freq { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--brand); border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+.freq { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--gold); border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
 .freq label { text-align: center; padding: .6rem; font-weight: 700; cursor: pointer; }
 .freq input { position: absolute; opacity: 0; pointer-events: none; }
-.freq label:has(input:checked) { background: var(--brand); color: var(--brand-ink); }
+.freq label:has(input:checked) { background: var(--gold); color: var(--ink); }
 .freq label:has(input:focus-visible) { outline: 3px solid var(--accent-strong); outline-offset: -3px; }
 .tiers { display: grid; gap: .6rem; grid-template-columns: 1fr 1fr; border: 0; padding: 0; margin: 0 0 1rem; }
 .tiers legend { font-weight: 700; margin-bottom: .5rem; }
@@ -90,7 +93,7 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 .tier input { position: absolute; opacity: 0; pointer-events: none; }
 .tier strong { display: block; font-size: 1.35rem; }
 .tier span { font-size: .85rem; color: var(--muted); }
-.tier:has(input:checked) { border-color: var(--brand); background: #e6f3f3; }
+.tier:has(input:checked) { border-color: var(--gold); background: var(--gold-soft); }
 .tier:has(input:focus-visible) { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
 .other-amt { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; }
 .other-amt input { flex: 1; min-height: 48px; font-size: 1.1rem; padding: .5rem .75rem; border: 2px solid #d9d2c3; border-radius: 12px; }
@@ -104,10 +107,10 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 /* Stats */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
 .stat { background: var(--surface); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); }
-.stat b { display: block; font-size: 2rem; color: var(--brand); }
+.stat b { display: block; font-size: 2rem; color: var(--gold-dark); }
 
 /* Footer */
-.site-footer { background: var(--ink); color: #e9ecf2; padding: 3rem 0 6rem; font-size: .95rem; }
+.site-footer { background: #3f4042; color: #e9ecf2; padding: 3rem 0 6rem; font-size: .95rem; }
 .site-footer a { color: #fff; }
 .site-footer .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
@@ -119,15 +122,15 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 @media (min-width: 821px) { .mobile-donate { display: none; } }
 
 /* AI guide */
-.guide-toggle { position: fixed; right: 1rem; bottom: 5.25rem; z-index: 45; background: var(--brand); color: #fff; border: 0; border-radius: 999px; padding: .8rem 1.1rem; font-weight: 700; box-shadow: var(--shadow); cursor: pointer; }
+.guide-toggle { position: fixed; right: 1rem; bottom: 5.25rem; z-index: 45; background: var(--muted); color: #fff; border: 0; border-radius: 999px; padding: .8rem 1.1rem; font-weight: 700; box-shadow: var(--shadow); cursor: pointer; }
 @media (min-width: 821px) { .guide-toggle { bottom: 1.25rem; } }
 dialog.guide { border: 0; border-radius: var(--radius); padding: 0; width: min(420px, 100vw - 2rem); max-height: min(640px, 100dvh - 2rem); box-shadow: 0 20px 60px rgb(0 0 0 / .25); margin: auto 1rem 1rem auto; }
 dialog.guide::backdrop { background: rgb(29 36 51 / .25); }
-.guide header { background: var(--brand); color: #fff; padding: .9rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+.guide header { background: var(--muted); color: #fff; padding: .9rem 1rem; display: flex; justify-content: space-between; align-items: center; }
 .guide header button { background: transparent; border: 0; color: #fff; font-size: 1.5rem; cursor: pointer; min-width: 44px; min-height: 44px; }
 .guide .log { padding: 1rem; overflow-y: auto; height: 340px; display: flex; flex-direction: column; gap: .6rem; }
 .guide .msg { padding: .6rem .85rem; border-radius: 12px; max-width: 88%; white-space: pre-wrap; }
-.guide .bot { background: #eef5f5; align-self: flex-start; }
+.guide .bot { background: #f1f1f2; align-self: flex-start; }
 .guide .me { background: #fff1cf; align-self: flex-end; }
 .guide form { display: flex; gap: .5rem; padding: .75rem; border-top: 1px solid #eee; }
 .guide input { flex: 1; min-height: 44px; padding: .5rem .75rem; border: 2px solid #d9d2c3; border-radius: 10px; font-size: 1rem; }
@@ -137,4 +140,6 @@ dialog.guide::backdrop { background: rgb(29 36 51 / .25); }
   @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
-.nav a.btn-donate { color: #fff; }
+.nav a.btn-donate { color: var(--ink); }
+.illo { width: 100%; height: auto; aspect-ratio: 3 / 2; background: #fffaf0; border-radius: 10px; }
+.hero-illo { background: transparent; max-width: 460px; justify-self: center; }

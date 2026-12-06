@@ -1,17 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Illustration from '../../components/Illustration.astro';
 import { LANGS, PROGRAMS, T, path, type Lang } from '../../data/site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = T[lang];
-const featured = PROGRAMS.filter((p) => ['therapy-grants', 'supplemental-scholarships', 'music-therapy'].includes(p.slug));
+const featured = PROGRAMS.filter((p) => ['therapy-grants', 'parent-workshops', 'supplemental-scholarships'].includes(p.slug));
 const desc = lang === 'en'
   ? "Miami 501(c)(3) funding therapies, scholarships, music and learning tools for children with unique abilities and children facing hardship."
   : 'Organización 501(c)(3) de Miami que financia terapias, becas, música y herramientas de aprendizaje para niños con habilidades únicas o en dificultades.';
 ---
 <Base lang={lang} page="" title={t.tagline} description={desc}>
   <section class="hero">
-    <div class="container">
+    <div class="container split">
+      <div>
       <p class="eyebrow">{t.tagline}</p>
       <h1>{t.heroTitle}</h1>
       <p class="lead">{t.heroBody}</p>
@@ -20,6 +22,8 @@ const desc = lang === 'en'
         <a class="btn btn-ghost" href={path(lang, 'programs')}>{t.heroCta2}</a>
       </div>
       <p class="trust">{t.trust}</p>
+      </div>
+      <Illustration name="hero" class="hero-illo" />
     </div>
   </section>
 
@@ -29,7 +33,7 @@ const desc = lang === 'en'
       <div class="grid">
         {featured.map((p) => (
           <article class="card">
-            <span class="icon" aria-hidden="true">{p.icon}</span>
+            <Illustration name={p.slug} />
             <h3>{p.title[lang]}</h3>
             <p>{p.summary[lang]}</p>
             <a class="card-link" href={path(lang, 'donate') + `?program=${p.slug}`}>{t.nav.donate} →</a>

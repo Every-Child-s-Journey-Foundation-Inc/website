@@ -36,6 +36,7 @@ const orgSchema = {
   nonprofitStatus: 'Nonprofit501c3',
   foundingDate: '2025-09-12',
   slogan: T.en.tagline,
+  logo: `${ORG.url}/logo.png`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: ORG.address.street,
@@ -85,7 +86,7 @@ const speculation = {
     <link rel="alternate" hreflang="en-US" href={alternateEn} />
     <link rel="alternate" hreflang="es-US" href={alternateEs} />
     <link rel="alternate" hreflang="x-default" href={alternateEn} />
-    <meta name="theme-color" content="#0b6e6e" />
+    <meta name="theme-color" content="#e09f11" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta property="og:type" content="website" />
@@ -94,7 +95,8 @@ const speculation = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_US'} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL('/og.png', ORG.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     <script type="speculationrules" set:html={JSON.stringify(speculation)} />
     <slot name="head" />
@@ -105,7 +107,7 @@ const speculation = {
     <header class="site-header">
       <div class="container bar">
         <a class="brand" href={path(lang)}>
-          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#0b6e6e"/><path d="M8 24c4-8 8-12 10-12s5 4 10 12" stroke="#fbd46d" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="11" r="3" fill="#fff"/></svg>
+          <img src="/logo-mark.png" alt="" width="26" height="43" />
           <span>Every Child's Journey<small>Foundation</small></span>
         </a>
         <nav class="nav" aria-label="Main">

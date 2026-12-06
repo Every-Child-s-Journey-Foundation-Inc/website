@@ -38,21 +38,30 @@ export type Program = {
 
 export const PROGRAMS: Program[] = [
   {
-    slug: 'supplemental-scholarships',
-    icon: '🎓',
-    title: { en: 'Supplemental Scholarships', es: 'Becas suplementarias' },
-    summary: {
-      en: 'We close the tuition gap that state or private scholarships leave, so families facing hardship can reach the right school.',
-      es: 'Cubrimos la diferencia de matrícula que dejan las becas estatales o privadas, para que las familias con dificultades lleguen a la escuela adecuada.',
-    },
-  },
-  {
     slug: 'therapy-grants',
     icon: '🧩',
     title: { en: 'Therapy Program', es: 'Programa de terapias' },
     summary: {
       en: 'Starting January 2027 for about 20 children: psychology, occupational therapy, speech-language therapy, physical therapy, ABA, and social-emotional development.',
       es: 'Desde enero de 2027, para unos 20 niños: psicología, terapia ocupacional, terapia de lenguaje, terapia física, ABA y desarrollo socioemocional.',
+    },
+  },
+  {
+    slug: 'parent-workshops',
+    icon: '🤝',
+    title: { en: 'Parent Workshops', es: 'Talleres para padres' },
+    summary: {
+      en: 'Helping families navigate educational and therapeutic systems and become confident advocates for their children.',
+      es: 'Ayudamos a las familias a moverse en los sistemas educativos y terapéuticos y a defender con confianza a sus hijos.',
+    },
+  },
+  {
+    slug: 'supplemental-scholarships',
+    icon: '🎓',
+    title: { en: 'Supplemental Scholarships', es: 'Becas suplementarias' },
+    summary: {
+      en: 'We close the tuition gap that state or private scholarships leave, so families facing hardship can reach the right school.',
+      es: 'Cubrimos la diferencia de matrícula que dejan las becas estatales o privadas, para que las familias con dificultades lleguen a la escuela adecuada.',
     },
   },
   {
@@ -89,15 +98,6 @@ export const PROGRAMS: Program[] = [
     summary: {
       en: 'Grants, professional development and resources for schools and agencies committed to individualized education.',
       es: 'Fondos, capacitación y recursos para escuelas y organizaciones comprometidas con la educación individualizada.',
-    },
-  },
-  {
-    slug: 'parent-workshops',
-    icon: '🤝',
-    title: { en: 'Parent Workshops', es: 'Talleres para padres' },
-    summary: {
-      en: 'Helping families navigate educational and therapeutic systems and become confident advocates for their children.',
-      es: 'Ayudamos a las familias a moverse en los sistemas educativos y terapéuticos y a defender con confianza a sus hijos.',
     },
   },
 ];
