@@ -102,12 +102,13 @@ export const PROGRAMS: Program[] = [
   },
 ];
 
-// Donation tiers. TODO: confirm real cost-per-outcome figures with the foundation before launch.
+// Donation tiers. Framed as closing the gap insurance leaves (confirmed by the foundation, Dec 2026).
+// No cost-per-session claims until the foundation confirms the real out-of-pocket cost per child.
 export const TIERS = [
-  { amount: 25, en: 'Learning materials for one child', es: 'Materiales de aprendizaje para un niño' },
-  { amount: 50, en: 'Toward a therapy session for one child', es: 'Ayuda para una sesión de terapia de un niño' },
-  { amount: 100, en: 'Toward a month of enrichment classes', es: 'Ayuda para un mes de clases de enriquecimiento' },
-  { amount: 250, en: 'Toward closing a scholarship gap', es: 'Ayuda para cerrar la brecha de una beca' },
+  { amount: 25, en: 'Helps a family with therapy costs insurance won’t cover', es: 'Ayuda a una familia con costos de terapia que el seguro no cubre' },
+  { amount: 50, en: 'Helps keep a child’s weekly therapy going', es: 'Ayuda a que un niño siga con su terapia semanal' },
+  { amount: 100, en: 'Helps cover a month of a family’s out-of-pocket gap', es: 'Ayuda a cubrir un mes de lo que paga la familia de su bolsillo' },
+  { amount: 250, en: 'Helps a child start the therapy program in January 2027', es: 'Ayuda a que un niño empiece el programa de terapias en enero de 2027' },
 ];
 
 export const T = {
@@ -134,7 +135,7 @@ export const T = {
     newsletterCta: 'Subscribe',
     emailLabel: 'Email address',
     donateTitle: 'Make a gift',
-    donateIntro: 'Choose an amount. Every dollar goes to children’s therapies, education and enrichment.',
+    donateIntro: 'Insurance covers only part of a child’s therapy, and families pay much of the rest. Your gift helps close that gap.',
     once: 'One time',
     monthly: 'Monthly',
     other: 'Other amount',
@@ -185,7 +186,7 @@ export const T = {
     newsletterCta: 'Suscribirme',
     emailLabel: 'Correo electrónico',
     donateTitle: 'Haz tu donación',
-    donateIntro: 'Elige un monto. Cada dólar va a terapias, educación y enriquecimiento para niños.',
+    donateIntro: 'El seguro cubre solo una parte de la terapia de un niño y las familias pagan gran parte del resto. Tu donación ayuda a cerrar esa brecha.',
     once: 'Una vez',
     monthly: 'Mensual',
     other: 'Otro monto',

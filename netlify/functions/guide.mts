@@ -6,7 +6,7 @@ import { ORG, PROGRAMS } from '../../src/data/site';
 const SITE_FACTS = `
 ${ORG.legalName} is a 501(c)(3) nonprofit in Miami, FL (${ORG.address.street}, ${ORG.address.city}, ${ORG.address.region} ${ORG.address.zip}).
 EIN ${ORG.ein}. Florida registration ${ORG.floridaReg}. Email ${ORG.email}. Phone ${ORG.phoneDisplay}.
-Founded in 2025 (Florida not-for-profit corporation, IRS 501(c)(3) public charity). Mission: no child should be defined by their challenges; advance educational access for children and families. Impact so far: more than 3 families formally supported. The therapy program starts January 2027 for about 20 children.
+Founded in 2025 (Florida not-for-profit corporation, IRS 501(c)(3) public charity). Mission: no child should be defined by their challenges; advance educational access for children and families. Impact so far: more than 3 families formally supported. The therapy program starts January 2027 for about 20 children. Insurance covers therapy only partially, so families pay much of the cost; donations help close that gap.
 Programs:
 ${PROGRAMS.map((p) => `- ${p.title.en} / ${p.title.es}: ${p.summary.en}`).join('\n')}
 Ways to give: one-time or monthly gift on the Donate page (/en/donate/ or /es/donate/), PayPal, Give Miami Day in November,
