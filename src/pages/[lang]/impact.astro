@@ -6,8 +6,8 @@ const lang = Astro.params.lang as Lang;
 const t = T[lang];
 // Figures confirmed by the foundation, Dec 2026. Update as they grow.
 const stats: [string, string][] = lang === 'en'
-  ? [['3+', 'Families formally supported'], ['~20', 'Children in our upcoming therapy program'], ['6', 'Therapy disciplines: psychology, OT, speech, physical, ABA, social-emotional'], ['2025', 'Year founded in Miami']]
-  : [['3+', 'Familias apoyadas formalmente'], ['~20', 'Niños en nuestro próximo programa de terapias'], ['6', 'Disciplinas: psicología, ocupacional, lenguaje, física, ABA, socioemocional'], ['2025', 'Año de fundación en Miami']];
+  ? [['3+', 'Families formally supported'], ['~20', 'Children in our therapy program starting Jan 2027'], ['6', 'Therapy disciplines: psychology, OT, speech, physical, ABA, social-emotional'], ['2025', 'Year founded in Miami']]
+  : [['3+', 'Familias apoyadas formalmente'], ['~20', 'Niños en el programa de terapias desde enero 2027'], ['6', 'Disciplinas: psicología, ocupacional, lenguaje, física, ABA, socioemocional'], ['2025', 'Año de fundación en Miami']];
 const promise = lang === 'en'
   ? ['CPA-reviewed financials', 'Quarterly board reviews', 'Annual impact summary']
   : ['Finanzas revisadas por un contador público', 'Revisión trimestral de la junta', 'Resumen anual de impacto'];

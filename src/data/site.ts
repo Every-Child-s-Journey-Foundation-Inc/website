@@ -51,8 +51,8 @@ export const PROGRAMS: Program[] = [
     icon: '🧩',
     title: { en: 'Therapy Program', es: 'Programa de terapias' },
     summary: {
-      en: 'Launching soon for about 20 children: psychology, occupational therapy, speech-language therapy, physical therapy, ABA, and social-emotional development.',
-      es: 'Muy pronto, para unos 20 niños: psicología, terapia ocupacional, terapia de lenguaje, terapia física, ABA y desarrollo socioemocional.',
+      en: 'Starting January 2027 for about 20 children: psychology, occupational therapy, speech-language therapy, physical therapy, ABA, and social-emotional development.',
+      es: 'Desde enero de 2027, para unos 20 niños: psicología, terapia ocupacional, terapia de lenguaje, terapia física, ABA y desarrollo socioemocional.',
     },
   },
   {
@@ -126,7 +126,7 @@ export const T = {
     programsTitle: 'What your gift makes possible',
     programsAll: 'See all programs',
     impactTitle: 'Our impact',
-    impactSoon: 'We are a young foundation, founded in 2025. We have already formally supported more than 3 families, and our therapy program will soon serve about 20 children.',
+    impactSoon: 'We are a young foundation, founded in 2025. We have already formally supported more than 3 families, and our therapy program starts in January 2027 for about 20 children.',
     monthlyTitle: 'Become a monthly Journey Partner',
     monthlyBody: 'A steady monthly gift lets us plan therapies and scholarships months ahead.',
     newsletterTitle: 'Follow the journey',
@@ -177,7 +177,7 @@ export const T = {
     programsTitle: 'Lo que tu donación hace posible',
     programsAll: 'Ver todos los programas',
     impactTitle: 'Nuestro impacto',
-    impactSoon: 'Somos una fundación joven, creada en 2025. Ya hemos apoyado formalmente a más de 3 familias, y nuestro programa de terapias atenderá pronto a unos 20 niños.',
+    impactSoon: 'Somos una fundación joven, creada en 2025. Ya hemos apoyado formalmente a más de 3 familias, y nuestro programa de terapias empieza en enero de 2027 para unos 20 niños.',
     monthlyTitle: 'Hazte Compañero de Viaje mensual',
     monthlyBody: 'Una donación mensual constante nos permite planificar terapias y becas con meses de anticipación.',
     newsletterTitle: 'Sigue el viaje',
