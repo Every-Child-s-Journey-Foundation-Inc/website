@@ -4,10 +4,10 @@ import { LANGS, T, path, type Lang } from '../../data/site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = T[lang];
-// TODO: replace placeholders with real, verified figures.
-const stats = lang === 'en'
-  ? ['Children supported', 'Scholarship dollars awarded', 'Therapy sessions funded', 'Families in workshops']
-  : ['Niños apoyados', 'Dólares en becas', 'Sesiones de terapia financiadas', 'Familias en talleres'];
+// Figures confirmed by the foundation, Dec 2026. Update as they grow.
+const stats: [string, string][] = lang === 'en'
+  ? [['3+', 'Families formally supported'], ['~20', 'Children in our upcoming therapy program'], ['6', 'Therapy disciplines: psychology, OT, speech, physical, ABA, social-emotional'], ['2025', 'Year founded in Miami']]
+  : [['3+', 'Familias apoyadas formalmente'], ['~20', 'Niños en nuestro próximo programa de terapias'], ['6', 'Disciplinas: psicología, ocupacional, lenguaje, física, ABA, socioemocional'], ['2025', 'Año de fundación en Miami']];
 const promise = lang === 'en'
   ? ['CPA-reviewed financials', 'Quarterly board reviews', 'Annual impact summary']
   : ['Finanzas revisadas por un contador público', 'Revisión trimestral de la junta', 'Resumen anual de impacto'];
@@ -22,7 +22,7 @@ const promise = lang === 'en'
   <section>
     <div class="container">
       <div class="stats">
-        {stats.map((s) => <div class="stat"><b>—</b>{s}</div>)}
+        {stats.map(([n, s]) => <div class="stat"><b>{n}</b>{s}</div>)}
       </div>
       <h2 style="margin-top:3rem">{lang === 'en' ? 'Our accountability promise' : 'Nuestro compromiso de transparencia'}</h2>
       <ul>{promise.map((p) => <li>{p}</li>)}</ul>

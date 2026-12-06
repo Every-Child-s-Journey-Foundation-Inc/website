@@ -10,6 +10,8 @@ export const ORG = {
   legalName: "Every Child's Journey Foundation, Inc.",
   ein: '39-4355181',
   floridaReg: 'CH80469',
+  founded: '2025', // Florida filing N25000012179, effective 2025-09-12; IRS 501(c)(3) effective 2025-09-10
+  publicCharity: '170(b)(1)(A)(vi)',
   email: 'contact@everychildsjourney.org',
   phone: '+1-305-400-1640',
   phoneDisplay: '(305) 400-1640',
@@ -47,10 +49,10 @@ export const PROGRAMS: Program[] = [
   {
     slug: 'therapy-grants',
     icon: '🧩',
-    title: { en: 'Grants for Therapy & Specialized Services', es: 'Ayudas para terapias y servicios especializados' },
+    title: { en: 'Therapy Program', es: 'Programa de terapias' },
     summary: {
-      en: 'Speech, occupational and behavioral therapy, psychological support and access to specialized schools suited to each child.',
-      es: 'Terapia del habla, ocupacional y conductual, apoyo psicológico y acceso a escuelas especializadas según cada niño.',
+      en: 'Launching soon for about 20 children: psychology, occupational therapy, speech-language therapy, physical therapy, ABA, and social-emotional development.',
+      es: 'Muy pronto, para unos 20 niños: psicología, terapia ocupacional, terapia de lenguaje, terapia física, ABA y desarrollo socioemocional.',
     },
   },
   {
@@ -98,21 +100,12 @@ export const PROGRAMS: Program[] = [
       es: 'Ayudamos a las familias a moverse en los sistemas educativos y terapéuticos y a defender con confianza a sus hijos.',
     },
   },
-  {
-    slug: 'group-home',
-    icon: '🏡',
-    title: { en: 'Our Future Group Home', es: 'Nuestro futuro Hogar Familiar' },
-    summary: {
-      en: 'Coming soon: a family-style home with shelter, education and support for children from infancy to age 13 who have no stable family.',
-      es: 'Próximamente: un hogar de estilo familiar con techo, educación y apoyo para niños de 0 a 13 años sin una familia estable.',
-    },
-  },
 ];
 
 // Donation tiers. TODO: confirm real cost-per-outcome figures with the foundation before launch.
 export const TIERS = [
   { amount: 25, en: 'Learning materials for one child', es: 'Materiales de aprendizaje para un niño' },
-  { amount: 50, en: 'Toward one music therapy session', es: 'Ayuda para una sesión de musicoterapia' },
+  { amount: 50, en: 'Toward a therapy session for one child', es: 'Ayuda para una sesión de terapia de un niño' },
   { amount: 100, en: 'Toward a month of enrichment classes', es: 'Ayuda para un mes de clases de enriquecimiento' },
   { amount: 250, en: 'Toward closing a scholarship gap', es: 'Ayuda para cerrar la brecha de una beca' },
 ];
@@ -133,7 +126,7 @@ export const T = {
     programsTitle: 'What your gift makes possible',
     programsAll: 'See all programs',
     impactTitle: 'Our impact',
-    impactSoon: 'We are a young foundation. Our first impact numbers will be published here.',
+    impactSoon: 'We are a young foundation, founded in 2025. We have already formally supported more than 3 families, and our therapy program will soon serve about 20 children.',
     monthlyTitle: 'Become a monthly Journey Partner',
     monthlyBody: 'A steady monthly gift lets us plan therapies and scholarships months ahead.',
     newsletterTitle: 'Follow the journey',
@@ -184,7 +177,7 @@ export const T = {
     programsTitle: 'Lo que tu donación hace posible',
     programsAll: 'Ver todos los programas',
     impactTitle: 'Nuestro impacto',
-    impactSoon: 'Somos una fundación joven. Aquí publicaremos nuestras primeras cifras de impacto.',
+    impactSoon: 'Somos una fundación joven, creada en 2025. Ya hemos apoyado formalmente a más de 3 familias, y nuestro programa de terapias atenderá pronto a unos 20 niños.',
     monthlyTitle: 'Hazte Compañero de Viaje mensual',
     monthlyBody: 'Una donación mensual constante nos permite planificar terapias y becas con meses de anticipación.',
     newsletterTitle: 'Sigue el viaje',
