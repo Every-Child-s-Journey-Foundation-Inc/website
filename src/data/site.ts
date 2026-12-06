@@ -132,7 +132,7 @@ export const T = {
   en: {
     langName: 'English',
     skip: 'Skip to main content',
-    nav: { home: 'Home', programs: 'Programs', impact: 'Impact', ai: 'How we use AI', donate: 'Donate' },
+    nav: { home: 'Home', about: 'About', programs: 'Programs', impact: 'Impact', contact: 'Contact', ai: 'How we use AI', donate: 'Donate' },
     tagline: 'No child should be defined by their challenges.',
     heroTitle: 'Every child deserves a path built for them.',
     heroBody:
@@ -182,7 +182,7 @@ export const T = {
   es: {
     langName: 'Español',
     skip: 'Saltar al contenido principal',
-    nav: { home: 'Inicio', programs: 'Programas', impact: 'Impacto', ai: 'Cómo usamos la IA', donate: 'Donar' },
+    nav: { home: 'Inicio', about: 'Nosotros', programs: 'Programas', impact: 'Impacto', contact: 'Contacto', ai: 'Cómo usamos la IA', donate: 'Donar' },
     tagline: 'Ningún niño debe ser definido por sus desafíos.',
     heroTitle: 'Cada niño merece un camino hecho para él.',
     heroBody:
@@ -232,7 +232,7 @@ export const T = {
   pt: {
     langName: 'Português',
     skip: 'Pular para o conteúdo principal',
-    nav: { home: 'Início', programs: 'Programas', impact: 'Impacto', ai: 'Como usamos a IA', donate: 'Doar' },
+    nav: { home: 'Início', about: 'Quem somos', programs: 'Programas', impact: 'Impacto', contact: 'Contato', ai: 'Como usamos a IA', donate: 'Doar' },
     tagline: 'Nenhuma criança deve ser definida pelos seus desafios.',
     heroTitle: 'Toda criança merece um caminho feito para ela.',
     heroBody:

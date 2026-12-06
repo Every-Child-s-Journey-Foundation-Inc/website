@@ -40,6 +40,18 @@
   from = "/impact"
   to = "/en/impact/"
   status = 301
+[[redirects]]
+  from = "/contact-us"
+  to = "/en/contact/"
+  status = 301
+[[redirects]]
+  from = "/privacy-policy-terms"
+  to = "/en/privacy/"
+  status = 301
+[[redirects]]
+  from = "/get-involved"
+  to = "/en/contact/"
+  status = 301
 
 [[headers]]
   for = "/*"

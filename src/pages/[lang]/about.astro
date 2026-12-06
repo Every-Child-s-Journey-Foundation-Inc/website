@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import Illustration from '../../components/Illustration.astro';
+import { LANGS, T, path, type Lang } from '../../data/site';
+import { ABOUT } from '../../data/pages';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = T[lang];
+const a = ABOUT[lang];
+const colors = [['#E09F11', 'Gold'], ['#58595B', 'Gray'], ['#2B2C2E', 'Ink'], ['#FFFDF8', 'Cream']];
+---
+<Base lang={lang} page="about" title={a.title} description={a.desc}>
+  <section class="hero">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">{a.title}</p>
+        <h1>{a.lead}</h1>
+        {a.story.slice(0, 1).map((p: string) => <p class="lead">{p}</p>)}
+      </div>
+      <Illustration name="hero" class="hero-illo" />
+    </div>
+  </section>
+
+  <section>
+    <div class="container prose">
+      <h2>{a.storyTitle}</h2>
+      {a.story.slice(1).map((p: string) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container mv">
+      <article class="card"><h2>{a.missionTitle}</h2><p>{a.mission}</p></article>
+      <article class="card"><h2>{a.visionTitle}</h2><p>{a.vision}</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>{a.goalsTitle}</h2>
+      <ol class="goals">
+        {a.goals.map(([h, p]: [string, string]) => <li><h3>{h}</h3><p>{p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2>{a.valuesTitle}</h2>
+      <div class="grid">
+        {a.values.map(([h, p]: [string, string]) => <article class="card"><h3>{h}</h3><p>{p}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container split">
+      <div>
+        <h2>{a.teamTitle}</h2>
+        <ul class="team">{a.team.map(([n, r]: [string, string]) => <li><strong>{n}</strong><span>{r}</span></li>)}</ul>
+      </div>
+      <div>
+        <h2>{a.legalTitle}</h2>
+        <ul>{a.legal.map((l: string) => <li>{l}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="brand">
+    <div class="container">
+      <h2>{a.brandTitle}</h2>
+      <div class="split">
+        <div>
+          <p>{a.brandIntro}</p>
+          <h3>{a.brandColors}</h3>
+          <ul class="swatches">
+            {colors.map(([hex, name]) => <li><span class="sw" style={`background:${hex}`}></span><code>{hex}</code> {name}</li>)}
+          </ul>
+          <h3>{a.brandType}</h3>
+          <p>{a.brandTypeBody}</p>
+          <h3>{a.brandVoice}</h3>
+          <p>{a.brandVoiceBody}</p>
+          <a class="btn btn-ghost" href="/logo.png" download="ECJF-logo.png">{a.brandDownload}</a>
+        </div>
+        <img src="/logo.png" width="640" height="369" alt="Every Child's Journey Foundation logo" loading="lazy" decoding="async" class="brand-logo" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container" style="text-align:center">
+      <h2>{a.cta}</h2>
+      <a class="btn btn-donate" href={path(lang, 'donate')} data-cta="about-donate">{t.heroCta}</a>
+    </div>
+  </section>
+</Base>

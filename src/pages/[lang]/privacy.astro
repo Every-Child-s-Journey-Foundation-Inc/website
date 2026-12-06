@@ -1,0 +1,8 @@
+---
+import Legal from '../../components/Legal.astro';
+import { LANGS, type Lang } from '../../data/site';
+import { PRIVACY } from '../../data/pages';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+---
+<Legal lang={lang} page="privacy" doc={PRIVACY[lang]} />

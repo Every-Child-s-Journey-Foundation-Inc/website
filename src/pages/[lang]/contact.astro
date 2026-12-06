@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, ORG, path, type Lang } from '../../data/site';
+import { CONTACT, LEGAL_LABELS } from '../../data/pages';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const c = CONTACT[lang];
+const addr = `${ORG.address.street}, ${ORG.address.city}, ${ORG.address.region} ${ORG.address.zip}`;
+const contactSchema = {
+  '@context': 'https://schema.org', '@type': 'ContactPage', url: new URL(path(lang, 'contact'), ORG.url).href,
+  mainEntity: { '@id': `${ORG.url}/#org` },
+};
+---
+<Base lang={lang} page="contact" title={c.title} description={c.desc}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(contactSchema)} />
+  <section class="hero">
+    <div class="container">
+      <h1>{c.title}</h1>
+      <p class="lead">{c.lead}</p>
+    </div>
+  </section>
+  <section>
+    <div class="container split" style="align-items:start">
+      <form class="donate-box contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" action={path(lang, 'thank-you') + '?type=contact'}>
+        <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="lang" value={lang} />
+        <p hidden><label>Company <input name="company" /></label></p>
+        <label for="c-name">{c.name}</label>
+        <input id="c-name" name="name" autocomplete="name" required />
+        <label for="c-email">{c.email}</label>
+        <input id="c-email" name="email" type="email" autocomplete="email" required />
+        <label for="c-phone">{c.phone}</label>
+        <input id="c-phone" name="phone" type="tel" autocomplete="tel" />
+        <label for="c-reason">{c.reason}</label>
+        <select id="c-reason" name="reason" required>
+          {c.reasons.map((r: string) => <option>{r}</option>)}
+        </select>
+        <label for="c-message">{c.message}</label>
+        <textarea id="c-message" name="message" rows="5" required maxlength="3000"></textarea>
+        <p class="small">⚠️ {c.privacyNote}</p>
+        <label class="check"><input type="checkbox" name="consent" required /> <span>{c.consent} <a href={path(lang, "privacy")}>{LEGAL_LABELS[lang].privacy.toLowerCase()}</a></span></label>
+        <button class="btn btn-donate" type="submit">{c.send}</button>
+      </form>
+      <div>
+        <h2>{c.details}</h2>
+        <ul class="contact-list">
+          <li>✉️ <a href={`mailto:${ORG.email}`}>{ORG.email}</a></li>
+          <li>📞 <a href={`tel:${ORG.phone}`}>{ORG.phoneDisplay}</a></li>
+          <li>📍 {addr}<br /><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`} rel="noopener">{c.map}</a></li>
+        </ul>
+        <h2>{c.follow}</h2>
+        <ul class="contact-list">
+          <li><a href={ORG.social.instagram} rel="noopener">Instagram</a> · <a href={ORG.social.facebook} rel="noopener">Facebook</a> · <a href={ORG.social.linkedin} rel="noopener">LinkedIn</a> · <a href={ORG.social.youtube} rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

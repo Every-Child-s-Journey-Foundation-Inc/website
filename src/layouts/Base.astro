@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Guide from '../components/Guide.astro';
 import Flag from '../components/Flag.astro';
 import { LANGS, LOCALE, ORG, T, path, type Lang } from '../data/site';
+import { LEGAL_LABELS } from '../data/pages';
 
 interface Props {
   lang: Lang;
@@ -109,9 +110,10 @@ const speculation = {
           <span>Every Child's Journey<small>Foundation</small></span>
         </a>
         <nav class="nav" aria-label="Main">
+          <a class="hide-sm" href={path(lang, 'about')} aria-current={isCurrent('about')}>{t.nav.about}</a>
           <a class="hide-sm" href={path(lang, 'programs')} aria-current={isCurrent('programs')}>{t.nav.programs}</a>
           <a class="hide-sm" href={path(lang, 'impact')} aria-current={isCurrent('impact')}>{t.nav.impact}</a>
-          <a class="hide-sm" href={path(lang, 'ai')} aria-current={isCurrent('ai')}>{t.nav.ai}</a>
+          <a class="hide-sm" href={path(lang, 'contact')} aria-current={isCurrent('contact')}>{t.nav.contact}</a>
           <ul class="langs" aria-label="Language / Idioma / Idioma">
             {LANGS.map((l) => (
               <li>
@@ -125,6 +127,13 @@ const speculation = {
         </nav>
       </div>
     </header>
+
+    <nav class="mobile-nav" aria-label="Menu">
+      <a href={path(lang, 'about')}>{t.nav.about}</a>
+      <a href={path(lang, 'programs')}>{t.nav.programs}</a>
+      <a href={path(lang, 'impact')}>{t.nav.impact}</a>
+      <a href={path(lang, 'contact')}>{t.nav.contact}</a>
+    </nav>
 
     <main id="main">
       <slot />
@@ -149,10 +158,13 @@ const speculation = {
           <div>
             <strong>{t.nav.home}</strong>
             <ul>
+              <li><a href={path(lang, 'about')}>{t.nav.about}</a></li>
               <li><a href={path(lang, 'programs')}>{t.nav.programs}</a></li>
               <li><a href={path(lang, 'impact')}>{t.nav.impact}</a></li>
-              <li><a href={path(lang, 'ai')}>{t.nav.ai}</a></li>
               <li><a href={path(lang, 'donate')}>{t.nav.donate}</a></li>
+              <li><a href={path(lang, 'contact')}>{t.nav.contact}</a></li>
+              <li><a href={path(lang, 'ai')}>{t.nav.ai}</a></li>
+              <li><a href={path(lang, 'about') + '#brand'}>Brand</a></li>
             </ul>
           </div>
           <div>
@@ -167,7 +179,7 @@ const speculation = {
           </div>
         </div>
         <p class="legal">{t.legal}</p>
-        <p class="legal">© {new Date().getFullYear()} {ORG.legalName}</p>
+        <p class="legal">© {new Date().getFullYear()} {ORG.legalName} · <a href={path(lang, 'privacy')}>{LEGAL_LABELS[lang].privacy}</a> · <a href={path(lang, 'terms')}>{LEGAL_LABELS[lang].terms}</a></p>
       </div>
     </footer>
 

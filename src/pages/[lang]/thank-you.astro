@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { LANGS, ORG, T, path, type Lang } from '../../data/site';
+import { CONTACT } from '../../data/pages';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = T[lang];
@@ -10,7 +11,7 @@ const shareUrl = encodeURIComponent(new URL(path(lang), ORG.url).href);
   <section class="hero">
     <div class="container">
       <h1>{t.thanksTitle}</h1>
-      <p class="lead">{t.thanksBody}</p>
+      <p class="lead" id="thanks-body" data-contact={CONTACT[lang].sent} data-newsletter={t.newsletterBody}>{t.thanksBody}</p>
       <p>{t.share}:
         <a href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`} rel="noopener">Facebook</a> ·
         <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} rel="noopener">LinkedIn</a> ·
@@ -22,5 +23,7 @@ const shareUrl = encodeURIComponent(new URL(path(lang), ORG.url).href);
 <script>
   // Conversion event for GA4 / Google Ad Grants (import as a key event in Google Ads).
   const type = new URLSearchParams(location.search).get('type') || 'donation';
-  (window as any).track?.(type === 'newsletter' ? 'sign_up' : 'donation_complete', { method: type });
+  const body = document.getElementById('thanks-body')!;
+  if (type === 'contact' || type === 'newsletter') body.textContent = (type === "contact" ? body.dataset.contact : body.dataset.newsletter)!;
+  (window as any).track?.(type === 'newsletter' ? 'sign_up' : type === 'contact' ? 'generate_lead' : 'donation_complete', { method: type });
 </script>
