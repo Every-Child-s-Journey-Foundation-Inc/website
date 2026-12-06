@@ -69,6 +69,7 @@ const desc = tr(lang, {
         <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="company" action={path(lang, 'thank-you') + '?type=newsletter'}>
           <input type="hidden" name="form-name" value="newsletter" />
           <input type="hidden" name="lang" value={lang} />
+          <input type="hidden" name="ref" class="ref-field" />
           <p hidden><label>Company <input name="company" /></label></p>
           <label for="nl-email" style="position:absolute;left:-999px">{t.emailLabel}</label>
           <input id="nl-email" type="email" name="email" autocomplete="email" placeholder={t.emailLabel} required />

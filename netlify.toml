@@ -23,6 +23,23 @@
   to = "/en/"
   status = 302
 
+# Personal donation links for campaign partners (src/data/partners.ts).
+
+[[redirects]]
+  from = "/d/katty"
+  to = "/es/donate/?ref=katty&utm_source=katty&utm_medium=influencer&utm_campaign=giving-2027"
+  status = 302
+
+[[redirects]]
+  from = "/d/neyda"
+  to = "/es/donate/?ref=neyda&utm_source=neyda&utm_medium=influencer&utm_campaign=giving-2027"
+  status = 302
+
+[[redirects]]
+  from = "/d/teacherandysandy"
+  to = "/es/donate/?ref=teacherandysandy&utm_source=teacherandysandy&utm_medium=influencer&utm_campaign=giving-2027"
+  status = 302
+
 # Keep old Google Sites URLs working.
 [[redirects]]
   from = "/home"

@@ -12,7 +12,7 @@ Built to follow [web.dev](https://web.dev/) guidance, with donations as the main
 | AI assistant | Gemini API through a Netlify function (`netlify/functions/guide.mts`) | Free tier |
 | Analytics | GA4 with Consent Mode v2 and real-user Core Web Vitals | Free |
 | Forms | Netlify Forms (newsletter) | Free |
-| Donations | PayPal today; Zeffy embed planned | 0% platform fee |
+| Donations | Stripe Checkout (`netlify/functions/checkout.mts`, env `STRIPE_SECRET_KEY`), PayPal as backup | Stripe fees only |
 
 ## Run locally
 

@@ -202,7 +202,7 @@ export const PRIVACY: Record<Lang, { title: string; desc: string; intro: string;
     sections: [
       ['Information we collect', [
         'Information you give us: your name, email, phone, mailing address and message when you contact us, subscribe to our newsletter or volunteer.',
-        'Donations: when you donate, our payment processor (currently PayPal) collects your payment details. We receive your name, email, amount and date. We never see or store your full card or bank details.',
+        'Donations: when you donate, our payment processors (Stripe, or PayPal if you choose it) collect your payment details. We receive your name, email, amount and date. We never see or store your full card or bank details.',
         'Automatic information: like most websites, we collect your IP address, browser type, device, pages visited and how you arrived, using Google Tag Manager and Google Analytics. This helps us improve the site and measure our Google Ad Grants campaigns.',
       ]],
       ['AI assistant (Journey Guide)', [
@@ -214,7 +214,7 @@ export const PRIVACY: Record<Lang, { title: string; desc: string; intro: string;
       ]],
       ['How we share information', [
         'We never sell, rent or trade your personal information.',
-        'We share only what is needed with service providers that help us operate: payment processing (PayPal), website hosting and forms (Netlify), analytics (Google), and email. They may use it only to provide their service to us.',
+        'We share only what is needed with service providers that help us operate: payment processing (Stripe and PayPal), website hosting and forms (Netlify), analytics (Google), and email. They may use it only to provide their service to us.',
         'We may disclose information if required by law. We honor requests to remain anonymous in any public donor recognition.',
       ]],
       ['Cookies', [
@@ -243,7 +243,7 @@ export const PRIVACY: Record<Lang, { title: string; desc: string; intro: string;
     sections: [
       ['Información que recopilamos', [
         'Información que nos das: tu nombre, correo, teléfono, dirección y mensaje cuando nos contactas, te suscribes al boletín o te ofreces como voluntario.',
-        'Donaciones: cuando donas, nuestro procesador de pagos (actualmente PayPal) recibe tus datos de pago. Nosotros recibimos tu nombre, correo, monto y fecha. Nunca vemos ni guardamos los datos completos de tu tarjeta o cuenta bancaria.',
+        'Donaciones: cuando donas, nuestros procesadores de pagos (Stripe, o PayPal si lo eliges) reciben tus datos de pago. Nosotros recibimos tu nombre, correo, monto y fecha. Nunca vemos ni guardamos los datos completos de tu tarjeta o cuenta bancaria.',
         'Información automática: como la mayoría de los sitios, recopilamos tu dirección IP, navegador, dispositivo, páginas visitadas y cómo llegaste, mediante Google Tag Manager y Google Analytics. Esto nos ayuda a mejorar el sitio y medir nuestras campañas de Google Ad Grants.',
       ]],
       ['Asistente de IA (Journey Guide)', [
@@ -255,7 +255,7 @@ export const PRIVACY: Record<Lang, { title: string; desc: string; intro: string;
       ]],
       ['Cómo compartimos la información', [
         'Nunca vendemos, alquilamos ni intercambiamos tu información personal.',
-        'Compartimos solo lo necesario con proveedores que nos ayudan a operar: pagos (PayPal), alojamiento web y formularios (Netlify), analítica (Google) y correo. Solo pueden usarla para prestarnos su servicio.',
+        'Compartimos solo lo necesario con proveedores que nos ayudan a operar: pagos (Stripe y PayPal), alojamiento web y formularios (Netlify), analítica (Google) y correo. Solo pueden usarla para prestarnos su servicio.',
         'Podemos revelar información si la ley lo exige. Respetamos el deseo de anonimato en cualquier reconocimiento público a donantes.',
       ]],
       ['Cookies', [
@@ -284,7 +284,7 @@ export const PRIVACY: Record<Lang, { title: string; desc: string; intro: string;
     sections: [
       ['Informações que coletamos', [
         'Informações que você nos dá: nome, e-mail, telefone, endereço e mensagem quando você entra em contato, assina a newsletter ou se oferece como voluntário.',
-        'Doações: quando você doa, nosso processador de pagamentos (atualmente o PayPal) recebe seus dados de pagamento. Nós recebemos seu nome, e-mail, valor e data. Nunca vemos nem armazenamos os dados completos do seu cartão ou conta bancária.',
+        'Doações: quando você doa, nossos processadores de pagamento (Stripe, ou PayPal se você escolher) recebem seus dados de pagamento. Nós recebemos seu nome, e-mail, valor e data. Nunca vemos nem armazenamos os dados completos do seu cartão ou conta bancária.',
         'Informações automáticas: como a maioria dos sites, coletamos seu endereço IP, navegador, dispositivo, páginas visitadas e como você chegou, usando o Google Tag Manager e o Google Analytics. Isso nos ajuda a melhorar o site e medir nossas campanhas do Google Ad Grants.',
       ]],
       ['Assistente de IA (Journey Guide)', [
@@ -296,7 +296,7 @@ export const PRIVACY: Record<Lang, { title: string; desc: string; intro: string;
       ]],
       ['Como compartilhamos as informações', [
         'Nunca vendemos, alugamos ou trocamos suas informações pessoais.',
-        'Compartilhamos apenas o necessário com fornecedores que nos ajudam a operar: pagamentos (PayPal), hospedagem e formulários (Netlify), análise (Google) e e-mail. Eles só podem usá-las para nos prestar o serviço.',
+        'Compartilhamos apenas o necessário com fornecedores que nos ajudam a operar: pagamentos (Stripe e PayPal), hospedagem e formulários (Netlify), análise (Google) e e-mail. Eles só podem usá-las para nos prestar o serviço.',
         'Podemos divulgar informações se a lei exigir. Respeitamos pedidos de anonimato em qualquer reconhecimento público de doadores.',
       ]],
       ['Cookies', [
@@ -330,14 +330,14 @@ export const TERMS: Record<Lang, { title: string; desc: string; intro: string; s
       ['Donations', [
         'Every Child’s Journey Foundation, Inc. is a 501(c)(3) public charity (EIN 39-4355181). Donations are tax-deductible to the fullest extent permitted by law. You will receive a receipt by email.',
         'Gifts directed to a program are used for that program. If a program is fully funded or changes, the board may use the gift where it is needed most within our mission.',
-        'Monthly gifts can be changed or cancelled at any time through PayPal or by contacting us.',
+        'Monthly gifts can be changed or cancelled at any time by contacting us, or through PayPal if you gave there.',
         'If you made a donation by mistake, contact us within 30 days and we will review a refund. Refunds may change the tax deductibility of your gift.',
       ]],
       ['Content and trademarks', [
         'Text, images, illustrations, logos and videos on this site belong to the foundation unless otherwise noted. You may view, download and share them for personal, educational or nonprofit use if you do not change them and you credit the foundation. Commercial use requires our written permission.',
         'Our name, logo and taglines may not be used to suggest a partnership or endorsement without written permission.',
       ]],
-      ['Links', ['You may link to our site in a way that is fair and does not suggest an endorsement we have not given. Links from our site to other sites (such as PayPal, Candid or social networks) are provided for convenience; we are not responsible for their content.']],
+      ['Links', ['You may link to our site in a way that is fair and does not suggest an endorsement we have not given. Links from our site to other sites (such as Stripe, PayPal, Candid or social networks) are provided for convenience; we are not responsible for their content.']],
       ['Copyright claims', ['If you believe content on our site infringes your copyright, write to contact@everychildsjourney.org with the details required by the U.S. Digital Millennium Copyright Act (DMCA).']],
       ['Disclaimer', ['Information on this site, including answers from our AI assistant, is general and educational. It is not medical, therapeutic, legal or tax advice. The site is provided “as is” and you use it at your own risk.']],
       ['Governing law', ['These terms are governed by the laws of the State of Florida. Any dispute will be handled in the courts of Miami-Dade County, Florida.']],
@@ -354,7 +354,7 @@ export const TERMS: Record<Lang, { title: string; desc: string; intro: string; s
       ['Donaciones', [
         'Every Child’s Journey Foundation, Inc. es una organización benéfica pública 501(c)(3) (EIN 39-4355181). Las donaciones son deducibles de impuestos en la medida máxima que permita la ley. Recibirás un recibo por correo.',
         'Las donaciones destinadas a un programa se usan en ese programa. Si un programa ya está totalmente financiado o cambia, la junta puede usar la donación donde más se necesite dentro de nuestra misión.',
-        'Las donaciones mensuales se pueden cambiar o cancelar en cualquier momento desde PayPal o contactándonos.',
+        'Las donaciones mensuales se pueden cambiar o cancelar en cualquier momento contactándonos, o desde PayPal si donaste por ahí.',
         'Si hiciste una donación por error, contáctanos dentro de 30 días y revisaremos un reembolso. Un reembolso puede cambiar la deducibilidad fiscal de tu donación.',
       ]],
       ['Contenido y marcas', [
@@ -378,7 +378,7 @@ export const TERMS: Record<Lang, { title: string; desc: string; intro: string; s
       ['Doações', [
         'A Every Child’s Journey Foundation, Inc. é uma instituição de caridade pública 501(c)(3) (EIN 39-4355181). As doações são dedutíveis de impostos nos EUA na medida máxima permitida por lei. Você receberá um recibo por e-mail.',
         'Doações destinadas a um programa são usadas nesse programa. Se um programa já estiver totalmente financiado ou mudar, o conselho pode usar a doação onde for mais necessária dentro da nossa missão.',
-        'Doações mensais podem ser alteradas ou canceladas a qualquer momento pelo PayPal ou falando conosco.',
+        'Doações mensais podem ser alteradas ou canceladas a qualquer momento falando conosco, ou pelo PayPal se você doou por lá.',
         'Se você fez uma doação por engano, fale conosco em até 30 dias e analisaremos um reembolso. Um reembolso pode alterar a dedutibilidade fiscal da sua doação.',
       ]],
       ['Conteúdo e marcas', [

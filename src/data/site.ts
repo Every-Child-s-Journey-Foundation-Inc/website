@@ -156,7 +156,7 @@ export const T = {
     monthly: 'Monthly',
     other: 'Other amount',
     continue: 'Continue to secure payment',
-    secure: 'Payments are processed securely by PayPal.',
+    secure: 'Secure payment with Stripe: card, Apple Pay, Google Pay or bank account.',
     otherWays: 'Other ways to give',
     otherWaysList: [
       'Give Miami Day (November)',
@@ -206,7 +206,7 @@ export const T = {
     monthly: 'Mensual',
     other: 'Otro monto',
     continue: 'Continuar al pago seguro',
-    secure: 'Los pagos se procesan de forma segura con PayPal.',
+    secure: 'Pago seguro con Stripe: tarjeta, Apple Pay, Google Pay o cuenta bancaria.',
     otherWays: 'Otras formas de dar',
     otherWaysList: [
       'Give Miami Day (noviembre)',
@@ -256,7 +256,7 @@ export const T = {
     monthly: 'Mensal',
     other: 'Outro valor',
     continue: 'Continuar para o pagamento seguro',
-    secure: 'Os pagamentos são processados com segurança pelo PayPal.',
+    secure: 'Pagamento seguro com Stripe: cartão, Apple Pay, Google Pay ou conta bancária.',
     otherWays: 'Outras formas de doar',
     otherWaysList: [
       'Give Miami Day (novembro)',

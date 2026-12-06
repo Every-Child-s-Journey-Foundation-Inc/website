@@ -69,7 +69,17 @@ const speculation = {
       gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
       gtag('js', new Date());
       // Site events go to the dataLayer as { event, ...params } so GTM triggers can use them.
-      window.track = function (event, params) { dataLayer.push(Object.assign({ event: event }, params || {})); };
+      // Campaign attribution: ?ref=<partner> is remembered for 30 days and added to every event.
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search), ref = q.get('ref');
+          if (ref && /^[a-z0-9-]{2,40}$/.test(ref)) localStorage.setItem('ecjf_ref', JSON.stringify({ ref: ref, at: Date.now() }));
+          var saved = JSON.parse(localStorage.getItem('ecjf_ref') || 'null');
+          if (saved && Date.now() - saved.at < 30 * 864e5) window.ecjfRef = saved.ref;
+        } catch (e) {}
+      })();
+      window.track = function (event, params) { dataLayer.push(Object.assign({ event: event, campaign_ref: window.ecjfRef || '(none)' }, params || {})); };
+      if (window.ecjfRef) dataLayer.push({ campaign_ref: window.ecjfRef });
       (function (w, d, s, l, i) {
         w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
         var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
@@ -202,6 +212,7 @@ const speculation = {
           metric_rating: rating,
           non_interaction: true,
         });
+      document.querySelectorAll<HTMLInputElement>('.ref-field').forEach((i) => (i.value = (window as any).ecjfRef || ''));
       onCLS(send);
       onINP(send);
       onLCP(send);

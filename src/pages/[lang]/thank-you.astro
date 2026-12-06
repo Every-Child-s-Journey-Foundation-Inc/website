@@ -25,5 +25,11 @@ const shareUrl = encodeURIComponent(new URL(path(lang), ORG.url).href);
   const type = new URLSearchParams(location.search).get('type') || 'donation';
   const body = document.getElementById('thanks-body')!;
   if (type === 'contact' || type === 'newsletter') body.textContent = (type === "contact" ? body.dataset.contact : body.dataset.newsletter)!;
-  (window as any).track?.(type === 'newsletter' ? 'sign_up' : type === 'contact' ? 'generate_lead' : 'donation_complete', { method: type });
+  const gift = JSON.parse(sessionStorage.getItem('ecjf_gift') || 'null');
+  const sid = new URLSearchParams(location.search).get('session_id');
+  (window as any).track?.(type === 'newsletter' ? 'sign_up' : type === 'contact' ? 'generate_lead' : 'donation_complete', {
+    method: type,
+    ...(type === 'donation' && gift ? { currency: 'USD', value: gift.value, frequency: gift.freq, program: gift.program || 'general', transaction_id: sid } : {}),
+  });
+  if (type === 'donation') sessionStorage.removeItem('ecjf_gift');
 </script>

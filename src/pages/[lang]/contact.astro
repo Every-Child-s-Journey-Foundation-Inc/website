@@ -24,6 +24,7 @@ const contactSchema = {
       <form class="donate-box contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" action={path(lang, 'thank-you') + '?type=contact'}>
         <input type="hidden" name="form-name" value="contact" />
         <input type="hidden" name="lang" value={lang} />
+          <input type="hidden" name="ref" class="ref-field" />
         <p hidden><label>Company <input name="company" /></label></p>
         <label for="c-name">{c.name}</label>
         <input id="c-name" name="name" autocomplete="name" required />
