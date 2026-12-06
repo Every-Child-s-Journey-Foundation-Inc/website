@@ -121,6 +121,25 @@ export const PROGRAMS: Program[] = [
 
 // Donation tiers. Framed as closing the gap insurance leaves (confirmed by the foundation, Dec 2026).
 // No cost-per-session claims until the foundation confirms the real out-of-pocket cost per child.
+// Stripe Payment Links (live). One-time links let the donor choose the amount;
+// monthly links are fixed to the four tiers. Ids in Stripe: plink_…; product ids ecjf_*.
+export const STRIPE_ONCE: Record<string, string> = {
+  general: 'https://donate.stripe.com/cNi28rfqZfdhcNSbICfbq00',
+  'therapy-grants': 'https://donate.stripe.com/dRm14nbaJc159BGdQKfbq01',
+  'parent-workshops': 'https://donate.stripe.com/fZuaEXbaJ5CHeW06oifbq02',
+  'supplemental-scholarships': 'https://donate.stripe.com/5kQ5kD3Ihd597ty4gafbq03',
+  'music-therapy': 'https://donate.stripe.com/aFa5kD0w5e9d29e4gafbq04',
+  'technology-learning': 'https://donate.stripe.com/8x2bJ1baJ8OTaFKaEyfbq05',
+  'enrichment-scholarships': 'https://donate.stripe.com/00weVd4Ml0in016aEyfbq06',
+  'school-agency-support': 'https://donate.stripe.com/eVq4gz0w5ghl4hm13Yfbq07',
+};
+export const STRIPE_MONTHLY: Record<string, string> = {
+  '25': 'https://buy.stripe.com/8x2dR90w59SXcNS7smfbq08',
+  '50': 'https://buy.stripe.com/fZu9ATa6Ffdh9BGdQKfbq09',
+  '100': 'https://buy.stripe.com/3cI3cvfqZfdhbJOcMGfbq0a',
+  '250': 'https://buy.stripe.com/8x228rfqZ2qvg04bICfbq0b',
+};
+
 export const TIERS = [
   { amount: 25, en: 'Helps a family with therapy costs insurance won’t cover', es: 'Ayuda a una familia con costos de terapia que el seguro no cubre', pt: 'Ajuda uma família com custos de terapia que o seguro não cobre' },
   { amount: 50, en: 'Helps keep a child’s weekly therapy going', es: 'Ayuda a que un niño siga con su terapia semanal', pt: 'Ajuda uma criança a manter a terapia semanal' },

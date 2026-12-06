@@ -23,6 +23,29 @@
   to = "/en/"
   status = 302
 
+# Stripe payment links return donors to /thank-you/ (no language). Send them to theirs.
+[[redirects]]
+  from = "/thank-you/*"
+  to = "/es/thank-you/"
+  status = 302
+  conditions = { Language = ["es"] }
+
+[[redirects]]
+  from = "/thank-you/*"
+  to = "/pt/thank-you/"
+  status = 302
+  conditions = { Language = ["pt"] }
+
+[[redirects]]
+  from = "/thank-you/*"
+  to = "/en/thank-you/"
+  status = 302
+
+[[redirects]]
+  from = "/thank-you"
+  to = "/en/thank-you/"
+  status = 302
+
 # Personal donation links for campaign partners (src/data/partners.ts).
 
 [[redirects]]

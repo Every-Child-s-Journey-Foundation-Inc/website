@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { LANGS, ORG, PROGRAMS, T, TIERS, path, tr, type Lang } from '../../data/site';
+import { LANGS, ORG, PROGRAMS, STRIPE_MONTHLY, STRIPE_ONCE, T, TIERS, path, tr, type Lang } from '../../data/site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = T[lang];
@@ -22,7 +22,7 @@ const desc = tr(lang, {
         <p><a href={ORG.social.candid} rel="noopener">Candid</a> · <a href={ORG.social.giveMiamiDay} rel="noopener">Give Miami Day</a></p>
       </div>
 
-      <form class="donate-box" id="donate-form" data-paypal={ORG.paypal} data-lang={lang} data-err={tr(lang, { en: 'Something went wrong. Opening PayPal instead…', es: 'Algo falló. Abriendo PayPal…', pt: 'Algo deu errado. Abrindo o PayPal…' })}>
+      <form class="donate-box" id="donate-form" data-paypal={ORG.paypal} data-locale={lang === 'pt' ? 'pt-BR' : lang} data-once={JSON.stringify(STRIPE_ONCE)} data-monthly={JSON.stringify(STRIPE_MONTHLY)}>
         <div class="freq" role="radiogroup" aria-label={`${t.once} / ${t.monthly}`}>
           <label><input type="radio" name="freq" value="once" checked /> {t.once}</label>
           <label><input type="radio" name="freq" value="monthly" /> {t.monthly}</label>
@@ -42,6 +42,7 @@ const desc = tr(lang, {
           <span aria-hidden="true">$</span>
           <input id="other" name="other" type="number" min="5" step="1" inputmode="numeric" />
         </div>
+        <p class="small" id="amount-note" data-once-note={tr(lang, { en: 'You’ll confirm the amount on the next screen.', es: 'Confirmarás el monto en la siguiente pantalla.', pt: 'Você confirma o valor na próxima tela.' })} data-monthly-note={tr(lang, { en: 'Monthly gifts: choose one of the amounts above. Cancel anytime.', es: 'Donación mensual: elige uno de los montos de arriba. Cancela cuando quieras.', pt: 'Doação mensal: escolha um dos valores acima. Cancele quando quiser.' })}></p>
         <label for="program" class="small">{t.nav.programs}</label>
         <select id="program" name="program" style="width:100%;min-height:44px;margin-bottom:1rem;border-radius:10px;border:2px solid #d9d2c3;padding:.4rem">
           <option value="">{tr(lang, { en: 'Where it’s needed most', es: 'Donde más se necesite', pt: 'Onde for mais necessário' })}</option>
@@ -57,40 +58,49 @@ const desc = tr(lang, {
 
 <script>
   const form = document.getElementById('donate-form') as HTMLFormElement;
+  const once: Record<string, string> = JSON.parse(form.dataset.once!);
+  const monthly: Record<string, string> = JSON.parse(form.dataset.monthly!);
+  const other = form.querySelector('#other') as HTMLInputElement;
+  const note = document.getElementById('amount-note')!;
   const params = new URLSearchParams(location.search);
   if (params.get('freq') === 'monthly') (form.querySelector('input[value="monthly"]') as HTMLInputElement).checked = true;
   const prog = params.get('program');
   if (prog) (form.querySelector('#program') as HTMLSelectElement).value = prog;
 
+  // Monthly links are fixed to the four tiers, so the free amount only applies to one-time gifts.
+  const sync = () => {
+    const isMonthly = (form.querySelector('input[name="freq"]:checked') as HTMLInputElement).value === 'monthly';
+    other.disabled = isMonthly;
+    if (isMonthly) other.value = '';
+    note.textContent = isMonthly ? note.dataset.monthlyNote! : note.dataset.onceNote!;
+  };
+  form.addEventListener('change', sync);
+  sync();
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const fd = new FormData(form);
-    const value = Number(fd.get('other')) || Number(fd.get('amount'));
+    const freq = String(fd.get('freq'));
+    const program = String(fd.get('program') || 'general');
+    const tier = String(fd.get('amount'));
+    const value = freq === 'monthly' ? Number(tier) : Number(fd.get('other')) || Number(tier);
+    const base = freq === 'monthly' ? monthly[tier] : once[program] || once.general;
+    if (!base) {
+      location.href = form.dataset.paypal!;
+      return;
+    }
+    const url = new URL(base);
+    url.searchParams.set('locale', form.dataset.locale!);
+    // Campaign partner attribution: shows up on the Stripe payment as client_reference_id.
+    const ref = (window as any).ecjfRef;
+    if (ref && /^[\w-]{1,200}$/.test(ref)) url.searchParams.set('client_reference_id', ref);
     (window as any).track?.('begin_checkout', {
       currency: 'USD',
       value,
-      items: [{ item_name: fd.get('program') || 'general', item_category: fd.get('freq') }],
+      items: [{ item_name: program, item_category: freq }],
     });
     // Remember the choice so the thank-you page can report it.
-    sessionStorage.setItem('ecjf_gift', JSON.stringify({ value, freq: fd.get('freq'), program: fd.get('program') }));
-    const btn = document.getElementById('donate-submit') as HTMLButtonElement;
-    const status = document.getElementById('donate-status')!;
-    btn.disabled = true;
-    btn.textContent = '…';
-    fetch('/api/checkout', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ amount: value, freq: fd.get('freq'), program: fd.get('program'), lang: form.dataset.lang, ref: (window as any).ecjfRef }),
-    })
-      .then((r) => r.json())
-      .then((d) => {
-        if (!d.url) throw new Error(d.error);
-        location.href = d.url; // Stripe Checkout: card, Apple Pay, Google Pay, bank account
-      })
-      .catch(() => {
-        // Fallback so a gift is never lost: PayPal hosted button (accepts only its id).
-        status.textContent = form.dataset.err!;
-        location.href = form.dataset.paypal!;
-      });
+    sessionStorage.setItem('ecjf_gift', JSON.stringify({ value, freq, program }));
+    location.href = url.toString();
   });
 </script>
