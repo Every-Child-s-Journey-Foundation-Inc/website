@@ -20,8 +20,8 @@ const fullTitle = page ? `${title} | ${ORG.name}` : `${ORG.name} | ${title}`;
 const current = Astro.url.pathname;
 const isCurrent = (p: string) => (current === path(lang, p) ? 'page' : undefined);
 
-// GA4 measurement ID. TODO: set PUBLIC_GA_ID in Netlify environment variables.
-const GA_ID = import.meta.env.PUBLIC_GA_ID ?? '';
+// Google Tag Manager container (provided by the foundation, Dec 2026). GA4 and Google Ads tags are configured inside GTM.
+const GTM_ID = 'GTM-TVG43V2Z';
 
 const orgSchema = {
   '@context': 'https://schema.org',
@@ -62,6 +62,21 @@ const speculation = {
 <html lang={lang === 'en' ? 'en-US' : 'es-US'}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline define:vars={{ GTM_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      // Consent Mode v2 defaults, set before GTM loads: analytics on, ad personalization off.
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+      gtag('js', new Date());
+      // Site events go to the dataLayer as { event, ...params } so GTM triggers can use them.
+      window.track = function (event, params) { dataLayer.push(Object.assign({ event: event }, params || {})); };
+      (function (w, d, s, l, i) {
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+        j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', GTM_ID);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -85,6 +100,7 @@ const speculation = {
     <slot name="head" />
   </head>
   <body>
+    <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
     <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header">
       <div class="container bar">
@@ -153,25 +169,13 @@ const speculation = {
 
     <Guide lang={lang} />
 
-    <script is:inline define:vars={{ GA_ID }}>
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { dataLayer.push(arguments); };
-      // Consent Mode v2 defaults: analytics only, no ad personalization.
-      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
-      if (GA_ID) {
-        const s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-        document.head.append(s);
-        gtag('js', new Date());
-        gtag('config', GA_ID);
-      }
-    </script>
+
     <script>
       import { onCLS, onINP, onLCP } from 'web-vitals';
       // Real-user Core Web Vitals sent to GA4 (web.dev recommended pattern).
       const send = ({ name, delta, value, id, rating }: { name: string; delta: number; value: number; id: string; rating: string }) =>
-        (window as any).gtag?.('event', name, {
+        (window as any).track?.('web_vitals', {
+          metric_name: name,
           value: delta,
           metric_id: id,
           metric_value: value,
@@ -185,7 +189,7 @@ const speculation = {
       // Track donate-button clicks as an engagement event.
       document.addEventListener('click', (e) => {
         const el = (e.target as HTMLElement).closest('[data-cta]');
-        if (el) (window as any).gtag?.('event', 'donate_cta_click', { cta: el.getAttribute('data-cta') });
+        if (el) (window as any).track?.('donate_cta_click', { cta: el.getAttribute('data-cta') });
       });
 
       if ('serviceWorker' in navigator) {

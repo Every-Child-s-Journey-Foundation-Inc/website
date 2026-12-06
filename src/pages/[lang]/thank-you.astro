@@ -22,5 +22,5 @@ const shareUrl = encodeURIComponent(new URL(path(lang), ORG.url).href);
 <script>
   // Conversion event for GA4 / Google Ad Grants (import as a key event in Google Ads).
   const type = new URLSearchParams(location.search).get('type') || 'donation';
-  (window as any).gtag?.('event', type === 'newsletter' ? 'sign_up' : 'purchase', { method: type });
+  (window as any).track?.(type === 'newsletter' ? 'sign_up' : 'donation_complete', { method: type });
 </script>

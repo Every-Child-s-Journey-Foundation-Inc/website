@@ -64,7 +64,7 @@ const desc = lang === 'en'
   form.addEventListener('submit', () => {
     const fd = new FormData(form);
     const value = Number(fd.get('other')) || Number(fd.get('amount'));
-    (window as any).gtag?.('event', 'begin_checkout', {
+    (window as any).track?.('begin_checkout', {
       currency: 'USD',
       value,
       items: [{ item_name: fd.get('program') || 'general', item_category: fd.get('freq') }],

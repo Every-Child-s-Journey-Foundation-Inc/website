@@ -24,7 +24,7 @@ npm run build    # output in dist/
 
 ## Settings in Netlify (environment variables)
 
-- `PUBLIC_GA_ID`: GA4 measurement ID (G-XXXXXXX). Without it, no analytics load.
+- Analytics: Google Tag Manager container `GTM-TVG43V2Z` is in `src/layouts/Base.astro`. Configure GA4 and Google Ads inside GTM. Site events pushed to the dataLayer: `donate_cta_click`, `begin_checkout`, `donation_complete`, `sign_up`, `ai_guide_open`, `web_vitals`.
 - `GEMINI_API_KEY`: key from Google AI Studio. Without it, the Journey Guide answers with simple built-in replies.
 - `GEMINI_MODEL` (optional): defaults to `gemini-2.5-flash`.
 

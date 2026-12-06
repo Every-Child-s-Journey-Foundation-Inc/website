@@ -32,7 +32,7 @@ const t = T[lang];
   document.getElementById('guide-open')!.addEventListener('click', () => {
     dlg.showModal();
     input.focus();
-    (window as any).gtag?.('event', 'ai_guide_open');
+    (window as any).track?.('ai_guide_open');
   });
   document.getElementById('guide-close')!.addEventListener('click', () => dlg.close());
 
