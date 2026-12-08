@@ -122,6 +122,8 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 /* Mobile donate bar */
 .mobile-donate { position: fixed; inset: auto 0 0 0; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); background: rgb(255 253 248 / .96); border-top: 1px solid #ece6d8; display: flex; gap: .5rem; z-index: 40; }
 .mobile-donate .btn { flex: 1; }
+/* Netlify's free-plan "Powered by Netlify" badge sits bottom-right: keep the Donate button clear of it. */
+.mobile-donate { padding-right: calc(1rem + 180px); }
 @media (min-width: 821px) { .mobile-donate { display: none; } }
 
 /* AI guide */
