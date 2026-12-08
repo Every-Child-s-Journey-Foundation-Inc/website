@@ -90,7 +90,15 @@
   status = 301
 [[redirects]]
   from = "/get-involved"
-  to = "/en/contact/"
+  to = "/en/get-involved/"
+  status = 301
+[[redirects]]
+  from = "/faq"
+  to = "/en/faq/"
+  status = 301
+[[redirects]]
+  from = "/corporate-partners"
+  to = "/en/get-involved/#companies"
   status = 301
 
 [[headers]]

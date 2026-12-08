@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { INVOLVE, FAQ } from '../data/involve';
 import Guide from '../components/Guide.astro';
 import Flag from '../components/Flag.astro';
 import { LANGS, LOCALE, ORG, T, path, type Lang } from '../data/site';
@@ -95,7 +96,9 @@ const speculation = {
     {LANGS.map((l) => <link rel="alternate" hreflang={LOCALE[l].html} href={new URL(path(l, page), ORG.url).href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(path('en', page), ORG.url).href} />
     <meta name="theme-color" content="#e09f11" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={ORG.name} />
@@ -123,6 +126,7 @@ const speculation = {
           <a class="hide-sm" href={path(lang, 'about')} aria-current={isCurrent('about')}>{t.nav.about}</a>
           <a class="hide-sm" href={path(lang, 'programs')} aria-current={isCurrent('programs')}>{t.nav.programs}</a>
           <a class="hide-sm" href={path(lang, 'impact')} aria-current={isCurrent('impact')}>{t.nav.impact}</a>
+          <a class="hide-sm" href={path(lang, 'get-involved')} aria-current={isCurrent('get-involved')}>{INVOLVE[lang].nav}</a>
           <a class="hide-sm" href={path(lang, 'contact')} aria-current={isCurrent('contact')}>{t.nav.contact}</a>
           <ul class="langs" aria-label="Language / Idioma / Idioma">
             {LANGS.map((l) => (
@@ -142,6 +146,7 @@ const speculation = {
       <a href={path(lang, 'about')}>{t.nav.about}</a>
       <a href={path(lang, 'programs')}>{t.nav.programs}</a>
       <a href={path(lang, 'impact')}>{t.nav.impact}</a>
+      <a href={path(lang, 'get-involved')}>{INVOLVE[lang].nav}</a>
       <a href={path(lang, 'contact')}>{t.nav.contact}</a>
     </nav>
 
@@ -153,6 +158,7 @@ const speculation = {
       <div class="container">
         <div class="cols">
           <div>
+            <a class="foot-logo" href={path(lang)} aria-label={ORG.name}><img src="/logo.png" alt="" width="139" height="80" loading="lazy" /></a>
             <strong>{ORG.name}</strong>
             <p>{t.footerAbout}</p>
             <p>501(c)(3) · EIN {ORG.ein}</p>
@@ -172,6 +178,8 @@ const speculation = {
               <li><a href={path(lang, 'programs')}>{t.nav.programs}</a></li>
               <li><a href={path(lang, 'impact')}>{t.nav.impact}</a></li>
               <li><a href={path(lang, 'donate')}>{t.nav.donate}</a></li>
+              <li><a href={path(lang, 'get-involved')}>{INVOLVE[lang].nav}</a></li>
+              <li><a href={path(lang, 'faq')}>{FAQ[lang].title}</a></li>
               <li><a href={path(lang, 'contact')}>{t.nav.contact}</a></li>
               <li><a href={path(lang, 'ai')}>{t.nav.ai}</a></li>
               <li><a href={path(lang, 'about') + '#brand'}>Brand</a></li>

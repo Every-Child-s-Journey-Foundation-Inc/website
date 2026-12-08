@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, ORG, path, type Lang } from '../../data/site';
+import { FAQ } from '../../data/involve';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const f = FAQ[lang];
+const fill = (s: string) => s.replaceAll('{email}', ORG.email).replaceAll('{phone}', ORG.phoneDisplay);
+const schema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang,
+  mainEntity: f.groups.flatMap(([, qs]) => qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: fill(a) } }))),
+};
+---
+<Base lang={lang} page="faq" title={f.title} description={f.desc}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <section class="hero">
+    <div class="container">
+      <h1>{f.title}</h1>
+      <p class="lead">{f.lead} <a href={`mailto:${ORG.email}`}>{ORG.email}</a></p>
+    </div>
+  </section>
+  <section>
+    <div class="container narrow">
+      {f.groups.map(([h, qs]) => (
+        <>
+          <h2>{h}</h2>
+          <div class="faq">
+            {qs.map(([q, a]) => <details><summary>{q}</summary><p>{fill(a)}</p></details>)}
+          </div>
+        </>
+      ))}
+      <p class="cta-row" style="margin-top:2.5rem"><a class="btn btn-donate" href={path(lang, 'donate')} data-cta="faq-donate">{lang === 'es' ? 'Donar' : lang === 'pt' ? 'Doar' : 'Donate'}</a> <a class="btn btn-ghost" href={path(lang, 'get-involved')}>{lang === 'es' ? 'Súmate' : lang === 'pt' ? 'Participe' : 'Get involved'}</a></p>
+    </div>
+  </section>
+</Base>

@@ -2,6 +2,7 @@
 // Uses the Gemini API when GEMINI_API_KEY is set in Netlify; otherwise falls back to keyword answers.
 // Privacy: nothing is stored; the system prompt forbids collecting children's data or giving clinical advice.
 import { ORG, PROGRAMS } from '../../src/data/site';
+import { FAQ } from '../../src/data/involve';
 
 const SITE_FACTS = `
 ${ORG.legalName} is a 501(c)(3) nonprofit in Miami, FL (${ORG.address.street}, ${ORG.address.city}, ${ORG.address.region} ${ORG.address.zip}).
@@ -13,6 +14,9 @@ Ways to give: one-time or monthly gift on the Donate page (/en/donate/, /es/dona
 corporate partnerships and sponsorships, gifts in honor or memory, in-kind donations (equipment, materials, professional services).
 Donations are tax-deductible to the fullest extent permitted by law.
 Families seeking support should email ${ORG.email} or call ${ORG.phoneDisplay}.
+Get involved page (/en/get-involved/): volunteer, host a fundraiser, company partnerships (W-9, IRS letter, acknowledgment letters, recognition, "Bridge of Hope Corporate Partner" badge). FAQ page: /en/faq/.
+FAQ:
+${FAQ.en.groups.flatMap(([, qs]) => qs.map(([q, a]) => `Q: ${q} A: ${a}`)).join('\n').replaceAll('{email}', ORG.email).replaceAll('{phone}', ORG.phoneDisplay)}
 `;
 
 const SYSTEM = `You are "Journey Guide", the friendly assistant of ${ORG.name}.

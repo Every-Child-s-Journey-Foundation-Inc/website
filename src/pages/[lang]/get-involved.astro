@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, ORG, path, type Lang } from '../../data/site';
+import { CONTACT, LEGAL_LABELS } from '../../data/pages';
+import { INVOLVE } from '../../data/involve';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const g = INVOLVE[lang];
+const c = CONTACT[lang];
+const href = (target: string) => (target.startsWith('#') ? target : path(lang, target));
+---
+<Base lang={lang} page="get-involved" title={g.title} description={g.desc}>
+  <section class="hero">
+    <div class="container">
+      <h1>{g.title}</h1>
+      <p class="lead">{g.lead}</p>
+      <div class="grid" style="margin-top:2rem">
+        {g.ways.map(([icon, h, p, target]: string[]) => (
+          <a class="card card-a" href={href(target)} data-cta={target === 'donate' ? 'involve-donate' : undefined}>
+            <span class="icon" aria-hidden="true">{icon}</span><h2 class="h3">{h}</h2><p>{p}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="companies" class="alt">
+    <div class="container">
+      <h2>{g.companiesTitle}</h2>
+      <p class="lead">{g.companiesLead}</p>
+      <h3>{g.companyWaysTitle}</h3>
+      <div class="grid">
+        {g.companyWays.map(([h, p]: string[]) => <div class="card"><h4 class="h3">{h}</h4><p>{p}</p></div>)}
+      </div>
+      <div class="split" style="margin-top:2.5rem;align-items:start">
+        <div>
+          <h3>{g.receiveTitle}</h3>
+          <ul class="checks">{g.receive.map((r: string) => <li>{r}</li>)}</ul>
+        </div>
+        <div>
+          <h3>{g.stepsTitle}</h3>
+          <ol class="steps">{g.steps.map(([h, p]: string[]) => <li><strong>{h}</strong><span>{p}</span></li>)}</ol>
+        </div>
+      </div>
+      <p class="small">501(c)(3) · EIN {ORG.ein} · Florida CH80469</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container split" style="align-items:start">
+      <div>
+        <h2>{g.volunteerTitle}</h2>
+        <ul class="checks">{g.volunteer.map((v: string) => <li>{v}</li>)}</ul>
+        <h2 style="margin-top:2rem">{g.fundraiserTitle}</h2>
+        <ul class="checks">{g.fundraiser.map((v: string) => <li>{v}</li>)}</ul>
+        <p><a href={ORG.social.giveMiamiDay} rel="noopener">Give Miami Day</a> · <a href={path(lang, 'faq')}>{g.faqCta}</a></p>
+      </div>
+      <form id="form" class="donate-box contact-form" name="get-involved" method="POST" data-netlify="true" netlify-honeypot="website" action={path(lang, 'thank-you') + '?type=contact'}>
+        <input type="hidden" name="form-name" value="get-involved" />
+        <input type="hidden" name="lang" value={lang} />
+        <input type="hidden" name="ref" class="ref-field" />
+        <p hidden><label>Website <input name="website" /></label></p>
+        <h2 style="margin-top:0">{g.formTitle}</h2>
+        <p class="small">{g.formLead}</p>
+        <label for="g-interest">{g.interest}</label>
+        <select id="g-interest" name="interest" required>
+          {g.interests.map((r: string) => <option>{r}</option>)}
+        </select>
+        <label for="g-name">{c.name}</label>
+        <input id="g-name" name="name" autocomplete="name" required />
+        <label for="g-org">{g.org}</label>
+        <input id="g-org" name="organization" autocomplete="organization" />
+        <label for="g-email">{c.email}</label>
+        <input id="g-email" name="email" type="email" autocomplete="email" required />
+        <label for="g-phone">{c.phone}</label>
+        <input id="g-phone" name="phone" type="tel" autocomplete="tel" />
+        <label for="g-message">{c.message}</label>
+        <textarea id="g-message" name="message" rows="4" maxlength="3000"></textarea>
+        <label class="check"><input type="checkbox" name="consent" required /> <span>{c.consent} <a href={path(lang, 'privacy')}>{LEGAL_LABELS[lang].privacy.toLowerCase()}</a></span></label>
+        <button class="btn btn-donate" type="submit">{c.send}</button>
+      </form>
+    </div>
+  </section>
+</Base>
