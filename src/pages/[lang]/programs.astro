@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Illustration from '../../components/Illustration.astro';
+import Photo from '../../components/Photo.astro';
 import { LANGS, PROGRAMS, T, path, tr, type Lang } from '../../data/site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
@@ -22,7 +22,7 @@ const desc = tr(lang, {
     <div class="container grid">
       {PROGRAMS.map((p) => (
         <article class="card" id={p.slug}>
-          <Illustration name={p.slug} />
+          <Photo name={p.slug} lang={lang} class="card-photo" sizes="(min-width: 860px) 30vw, 100vw" />
           <h2 style="font-size:1.25rem">{p.title[lang]}</h2>
           <p>{p.summary[lang]}</p>
           <a class="card-link" href={path(lang, 'donate') + `?program=${p.slug}`}>{t.nav.donate} →</a>

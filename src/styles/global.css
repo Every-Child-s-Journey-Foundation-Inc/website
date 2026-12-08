@@ -217,3 +217,13 @@ dialog.guide::backdrop { background: rgb(29 36 51 / .25); }
 .faq summary::after { content: "+"; color: var(--gold-dark); font-size: 1.4rem; line-height: 1; }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { margin: 0 0 1rem; color: var(--muted); }
+
+/* Photos */
+.photo { display: block; }
+.photo img { width: 100%; height: auto; display: block; border-radius: var(--radius); object-fit: cover; }
+.hero-photo img { box-shadow: var(--shadow); border-radius: 24px; }
+.card-photo img { aspect-ratio: 4 / 3; border-radius: 10px; }
+.side-photo { margin: 1.5rem 0; max-width: 520px; }
+.banner-photo { margin-top: 1.5rem; }
+.banner-photo img { aspect-ratio: 21 / 8; max-height: 380px; box-shadow: var(--shadow); }
+@media (max-width: 600px) { .banner-photo img { aspect-ratio: 16 / 9; } }

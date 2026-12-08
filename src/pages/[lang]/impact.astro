@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
 import { LANGS, PROGRAMS, T, path, tr, type Lang } from '../../data/site';
 import { IMPACT_MORE } from '../../data/involve';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
@@ -23,6 +24,7 @@ const promise = ({
     <div class="container">
       <h1>{t.impactTitle}</h1>
       <p class="lead">{t.impactSoon}</p>
+      <Photo name="therapy-teacher" lang={lang} class="banner-photo" eager sizes="(min-width: 1100px) 1100px, 100vw" />
     </div>
   </section>
   <section>

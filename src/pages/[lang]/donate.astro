@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
 import { LANGS, ORG, PROGRAMS, STRIPE_MONTHLY, STRIPE_ONCE, T, TIERS, path, tr, type Lang } from '../../data/site';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
@@ -17,6 +18,7 @@ const desc = tr(lang, {
         <h1>{t.donateTitle}</h1>
         <p class="lead">{t.donateIntro}</p>
         <p class="trust">{t.trust}</p>
+        <Photo name="teddy" lang={lang} class="side-photo" />
         <h2 style="font-size:1.25rem;margin-top:2rem">{t.otherWays}</h2>
         <ul>{t.otherWaysList.map((w) => <li>{w}</li>)}</ul>
         <p><a href={ORG.social.candid} rel="noopener">Candid</a> · <a href={ORG.social.giveMiamiDay} rel="noopener">Give Miami Day</a></p>

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
 import { LANGS, ORG, path, type Lang } from '../../data/site';
 import { CONTACT, LEGAL_LABELS } from '../../data/pages';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
@@ -17,6 +18,7 @@ const contactSchema = {
     <div class="container">
       <h1>{c.title}</h1>
       <p class="lead">{c.lead}</p>
+      <Photo name="family-meeting" lang={lang} class="banner-photo" eager sizes="(min-width: 1100px) 1100px, 100vw" />
     </div>
   </section>
   <section>

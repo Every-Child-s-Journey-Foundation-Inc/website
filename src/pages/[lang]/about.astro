@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Illustration from '../../components/Illustration.astro';
+import Photo from '../../components/Photo.astro';
 import { LANGS, T, path, type Lang } from '../../data/site';
 import { ABOUT } from '../../data/pages';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
@@ -17,7 +17,7 @@ const colors = [['#E09F11', 'Gold'], ['#58595B', 'Gray'], ['#2B2C2E', 'Ink'], ['
         <h1>{a.lead}</h1>
         {a.story.slice(0, 1).map((p: string) => <p class="lead">{p}</p>)}
       </div>
-      <Illustration name="hero" class="hero-illo" />
+      <Photo name="high-five" lang={lang} class="hero-photo" eager />
     </div>
   </section>
 
