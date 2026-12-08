@@ -9,8 +9,12 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.4.14",
     "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "nodemailer": "^10.6.4",
     "web-vitals": "^6.2.3"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^8.0.2"
   }
 }

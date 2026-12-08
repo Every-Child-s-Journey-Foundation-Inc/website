@@ -44,3 +44,13 @@ Lines marked `TODO` need confirmation from the foundation before launch (impact 
 - Google Ad Grants: conversion events on the thank-you page (`purchase`, `sign_up`) and `begin_checkout` on the donate form.
 
 Lighthouse (mobile, local build, Dec 2026): Performance 100, Accessibility 100, Best Practices 100, SEO 100 on `/es/` and `/en/donate/`.
+
+## Donation thank-you letter and tax receipt
+
+`netlify/functions/stripe-webhook.mts` (`/api/stripe-webhook`) emails the board-approved letter and receipt after every paid gift
+(one-time: `checkout.session.completed` and `checkout.session.async_payment_succeeded`; monthly: `invoice.paid`), BCC to the sending mailbox.
+
+Netlify environment variables:
+- `STRIPE_WEBHOOK_SECRET`: signing secret of the Stripe webhook endpoint `https://www.everychildsjourney.org/api/stripe-webhook`
+- `GMAIL_USER`: the Workspace mailbox that sends (e.g. the contact address)
+- `GMAIL_APP_PASSWORD`: a Google app password for that mailbox (needs 2-Step Verification)
