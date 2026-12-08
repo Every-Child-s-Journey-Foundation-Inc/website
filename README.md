@@ -51,6 +51,11 @@ Lighthouse (mobile, local build, Dec 2026): Performance 100, Accessibility 100, 
 (one-time: `checkout.session.completed` and `checkout.session.async_payment_succeeded`; monthly: `invoice.paid`), BCC to the sending mailbox.
 
 Netlify environment variables:
-- `STRIPE_WEBHOOK_SECRET`: signing secret of the Stripe webhook endpoint `https://www.everychildsjourney.org/api/stripe-webhook`
+- `STRIPE_WEBHOOK_SECRET`: signing secret of the Stripe webhook endpoint `https://everychildsjourney.org/api/stripe-webhook` (we_1UkG0qFIKku8Ue6Utc2FHkKS)
 - `GMAIL_USER`: the Workspace mailbox that sends (e.g. the contact address)
 - `GMAIL_APP_PASSWORD`: a Google app password for that mailbox (needs 2-Step Verification)
+
+## Hosting
+
+Netlify project `ecjf-website` (auto-deploys from `main`), primary domain `everychildsjourney.org`.
+DNS at GoDaddy: `@` A 75.2.60.5, `www` CNAME `ecjf-website.netlify.app`. Mail records (MX/TXT) belong to Google Workspace: leave them alone.
