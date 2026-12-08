@@ -63,6 +63,11 @@
   to = "/es/donate/?ref=teacherandysandy&utm_source=teacherandysandy&utm_medium=influencer&utm_campaign=giving-2027"
   status = 302
 
+[[redirects]]
+  from = "/d/susan"
+  to = "/es/donate/?ref=susan&utm_source=susan&utm_medium=influencer&utm_campaign=giving-2027"
+  status = 302
+
 # Keep old Google Sites URLs working.
 [[redirects]]
   from = "/home"

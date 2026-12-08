@@ -5,4 +5,5 @@ export const PARTNERS: { slug: string; name: string }[] = [
   { slug: 'katty', name: 'Katty Ferrer' },
   { slug: 'neyda', name: 'Neyda Lugo' },
   { slug: 'teacherandysandy', name: 'Teacher Andy Sandy' },
+  { slug: 'susan', name: 'Susan Montoya' },
 ];
