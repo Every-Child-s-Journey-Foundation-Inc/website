@@ -203,7 +203,7 @@ export const PRIVACY: Record<Lang, { title: string; desc: string; intro: string;
       ['Information we collect', [
         'Information you give us: your name, email, phone, mailing address and message when you contact us, subscribe to our newsletter or volunteer.',
         'Donations: when you donate, our payment processors (Stripe, or PayPal if you choose it) collect your payment details. We receive your name, email, amount and date. We never see or store your full card or bank details.',
-        'Automatic information: like most websites, we collect your IP address, browser type, device, pages visited and how you arrived, using Google Tag Manager and Google Analytics. This helps us improve the site and measure our Google Ad Grants campaigns.',
+        'Automatic information: like most websites, we collect your IP address, browser type, device, pages visited and how you arrived, using Google Tag Manager, Google Analytics and the Meta Pixel. This helps us improve the site and measure our Google Ad Grants and Facebook/Instagram campaigns.',
       ]],
       ['AI assistant (Journey Guide)', [
         'Questions you type in our AI assistant are sent to Google’s Gemini service to create an answer. We do not store these conversations or link them to your identity.',
@@ -244,7 +244,7 @@ export const PRIVACY: Record<Lang, { title: string; desc: string; intro: string;
       ['Información que recopilamos', [
         'Información que nos das: tu nombre, correo, teléfono, dirección y mensaje cuando nos contactas, te suscribes al boletín o te ofreces como voluntario.',
         'Donaciones: cuando donas, nuestros procesadores de pagos (Stripe, o PayPal si lo eliges) reciben tus datos de pago. Nosotros recibimos tu nombre, correo, monto y fecha. Nunca vemos ni guardamos los datos completos de tu tarjeta o cuenta bancaria.',
-        'Información automática: como la mayoría de los sitios, recopilamos tu dirección IP, navegador, dispositivo, páginas visitadas y cómo llegaste, mediante Google Tag Manager y Google Analytics. Esto nos ayuda a mejorar el sitio y medir nuestras campañas de Google Ad Grants.',
+        'Información automática: como la mayoría de los sitios, recopilamos tu dirección IP, navegador, dispositivo, páginas visitadas y cómo llegaste, mediante Google Tag Manager, Google Analytics y el Píxel de Meta. Esto nos ayuda a mejorar el sitio y medir nuestras campañas de Google Ad Grants y de Facebook/Instagram.',
       ]],
       ['Asistente de IA (Journey Guide)', [
         'Las preguntas que escribes en nuestro asistente se envían al servicio Gemini de Google para generar una respuesta. No guardamos estas conversaciones ni las vinculamos a tu identidad.',
@@ -285,7 +285,7 @@ export const PRIVACY: Record<Lang, { title: string; desc: string; intro: string;
       ['Informações que coletamos', [
         'Informações que você nos dá: nome, e-mail, telefone, endereço e mensagem quando você entra em contato, assina a newsletter ou se oferece como voluntário.',
         'Doações: quando você doa, nossos processadores de pagamento (Stripe, ou PayPal se você escolher) recebem seus dados de pagamento. Nós recebemos seu nome, e-mail, valor e data. Nunca vemos nem armazenamos os dados completos do seu cartão ou conta bancária.',
-        'Informações automáticas: como a maioria dos sites, coletamos seu endereço IP, navegador, dispositivo, páginas visitadas e como você chegou, usando o Google Tag Manager e o Google Analytics. Isso nos ajuda a melhorar o site e medir nossas campanhas do Google Ad Grants.',
+        'Informações automáticas: como a maioria dos sites, coletamos seu endereço IP, navegador, dispositivo, páginas visitadas e como você chegou, usando o Google Tag Manager, o Google Analytics e o Pixel da Meta. Isso nos ajuda a melhorar o site e medir nossas campanhas do Google Ad Grants e do Facebook/Instagram.',
       ]],
       ['Assistente de IA (Journey Guide)', [
         'As perguntas que você digita no nosso assistente são enviadas ao serviço Gemini do Google para gerar uma resposta. Não armazenamos essas conversas nem as vinculamos à sua identidade.',
