@@ -103,6 +103,7 @@ const desc = tr(lang, {
     });
     // Remember the choice so the thank-you page can report it.
     sessionStorage.setItem('ecjf_gift', JSON.stringify({ value, freq, program }));
-    location.href = url.toString();
+    // Give GA4 and the Meta Pixel a moment to send begin_checkout / InitiateCheckout before leaving for Stripe.
+    setTimeout(() => { location.href = url.toString(); }, 500);
   });
 </script>
